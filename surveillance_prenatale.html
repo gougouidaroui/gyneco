@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation du Placenta et Nidation - Cours d'Obstétrique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #8B5CF6; --primary-dark: #5B21B6; --primary-light: #A78BFA; --primary-bg: #EDE9FE; --secondary: #0891B2; --secondary-bg: #CFFAFE; --accent: #059669; --accent-bg: #D1FAE5; --warning: #F59E0B; --warning-bg: #FEF3C7; --danger: #DC2626; --danger-bg: #FEE2E2; --info: #6366F1; --info-bg: #E0E7FF; --bg: #F5F5F4; --surface: #FFFFFF; --text: #1C1917; --text-muted: #78716C; --text-light: #A8A29E; --border: #E7E5E4; --border-light: #F5F5F4; --radius: 20px; --radius-sm: 12px; --radius-lg: 28px; --radius-full: 9999px; --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1); --clay-shadow: 10px 10px 20px rgba(0,0,0,0.07), -10px -10px 20px rgba(255,255,255,0.95); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.05), -6px -6px 12px rgba(255,255,255,0.8); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.08), -15px -15px 30px rgba(255,255,255,0.95); --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.05), inset -6px -6px 12px rgba(255,255,255,0.8); --clay-hover: 12px 12px 24px rgba(0,0,0,0.08), -12px -12px 24px rgba(255,255,255,0.95); }
+        [data-theme="dark"] { --primary: #A78BFA; --primary-dark: #8B5CF6; --primary-light: #C4B5FD; --primary-bg: #312E81; --secondary-bg: #164E63; --accent-bg: #064E3B; --warning-bg: #451A03; --danger-bg: #450A0A; --info-bg: #312E81; --bg: #18181B; --surface: #27272A; --text: #FAFAFA; --text-muted: #A1A1AA; --text-light: #71717A; --border: #3F3F46; --border-light: #27272A; --clay-shadow: 10px 10px 20px rgba(0,0,0,0.4), -10px -10px 20px rgba(50,50,50,0.5); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.35), -6px -6px 12px rgba(45,45,45,0.45); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.45), -15px -15px 30px rgba(55,55,55,0.55); --clay-hover: 12px 12px 24px rgba(0,0,0,0.5), -12px -12px 24px rgba(60,60,60,0.6); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(145deg, #8B5CF6 0%, #5B21B6 50%, #4C1D95 100%); color: white; padding: 3rem 1.5rem; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .header h1 { font-size: clamp(1.75rem,5vw,2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .header p { font-size: 1.125rem; opacity: 0.9; }
+        .header-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: var(--radius-full); font-size: 0.875rem; backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); }
+        .back-hub, .theme-toggle { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border: none; border-radius: var(--radius-full); color: white; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all var(--transition); backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); min-height: 44px; text-decoration: none; }
+        .back-hub:hover, .theme-toggle:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .back-hub svg, .theme-toggle svg { width: 18px; height: 18px; }
+        .nav-container { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        [data-theme="dark"] .nav-container { background: rgba(39,39,42,0.95); }
+        .nav { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border: none; background: var(--surface); color: var(--text-muted); font-size: 0.875rem; font-weight: 500; cursor: pointer; border-radius: var(--radius); white-space: nowrap; transition: all var(--transition); min-height: 44px; box-shadow: var(--clay-shadow-sm); }
+        .nav-btn:hover { color: var(--text); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: var(--clay-shadow); }
+        .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: var(--clay-shadow); transition: all var(--transition); border: none; }
+        .card:hover { box-shadow: var(--clay-hover); transform: translateY(-2px); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+        .card-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .card-icon svg { width: 24px; height: 24px; }
+        .card-icon.primary { background: var(--primary-bg); color: var(--primary); }
+        .card-icon.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .card-icon.warning { background: var(--warning-bg); color: var(--warning); }
+        .card-icon.danger { background: var(--danger-bg); color: var(--danger); }
+        .card-icon.info { background: var(--info-bg); color: var(--info); }
+        .card-icon.accent { background: var(--accent-bg); color: var(--accent); }
+        .card h2 { font-size: 1.25rem; font-weight: 700; }
+        .card h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
+        .card h4 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .card p { color: var(--text-muted); margin-bottom: 0.75rem; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; margin: 1rem 0; }
+        .comparison-card { background: var(--bg); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--clay-shadow-sm); transition: all var(--transition); border: none; }
+        .comparison-card:hover { box-shadow: var(--clay-shadow); transform: translateY(-2px); }
+        .comparison-card h4 { font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--text-muted); }
+        .comparison-card li { padding: 0.25rem 0; }
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+        .list { list-style: none; }
+        .list li { padding: 0.625rem 0; border-bottom: 1px solid var(--border-light); display: flex; align-items: flex-start; gap: 0.75rem; color: var(--text-muted); }
+        .list li:last-child { border-bottom: none; }
+        .list-bullet { width: 10px; height: 10px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .badge { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; box-shadow: var(--clay-shadow-sm); }
+        .badge.primary { background: var(--primary-bg); color: var(--primary); }
+        .badge.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .badge.warning { background: var(--warning-bg); color: var(--warning); }
+        .badge.danger { background: var(--danger-bg); color: var(--danger); }
+        .badge.accent { background: var(--accent-bg); color: var(--accent); }
+        .alert-box { background: var(--primary-bg); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; border-left: 6px solid var(--primary); }
+        .alert-box.warning { background: var(--warning-bg); border-left-color: var(--warning); }
+        .alert-box.info { background: var(--secondary-bg); border-left-color: var(--secondary); }
+        .alert-box.success { background: var(--accent-bg); border-left-color: var(--accent); }
+        .alert-box h4 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .alert-box p { margin-bottom: 0; }
+        .scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 52px; height: 52px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--clay-shadow); opacity: 0; transform: translateY(20px); transition: all var(--transition); }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .scroll-top svg { width: 24px; height: 24px; }
+        .conclusion-box { background: linear-gradient(145deg,#8B5CF6 0%,#5B21B6 100%); color: white; padding: 2.5rem; border-radius: var(--radius-lg); text-align: center; margin: 1.5rem 0; box-shadow: var(--clay-shadow-lg); }
+        .conclusion-box h2 { color: white; margin-bottom: 0.75rem; }
+        .conclusion-box p { color: rgba(255,255,255,0.95); font-size: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: var(--bg); font-weight: 600; color: var(--text); }
+        td { color: var(--text-muted); }
+        tr:hover td { background: var(--border-light); }
+        @media (max-width:768px) { .header { padding: 1.5rem 1rem; } .header h1 { font-size: 1.5rem; } .header-top { flex-direction: column; gap: 1rem; } .main { padding: 1rem; } .card { padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; } .comparison-grid { grid-template-columns: 1fr; } .nav-container { padding: 0.25rem; } .nav-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; } .scroll-top { bottom: 1rem; right: 1rem; width: 44px; height: 44px; } .two-column { grid-template-columns: 1fr; } }
+        @media print { .nav-container, .scroll-top, .theme-toggle, .back-hub { display: none; } .section { display: block !important; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>Formation du Placenta et Nidation</h1>
+                    <p>Pr A. Lakhdar - Développement Embryonnaire</p>
+                    <span class="header-badge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>14/04/2026</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="index.html" class="back-hub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg><span>Hub</span></a>
+                    <button class="theme-toggle" onclick="toggleTheme()"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Mode</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" data-section="overview"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Vue d'ensemble</button>
+            <button class="nav-btn" data-section="objectifs"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Objectifs</button>
+            <button class="nav-btn" data-section="rappels"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Rappels</button>
+            <button class="nav-btn" data-section="cycle"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Cycle Femini</button>
+            <button class="nav-btn" data-section="fecondation"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Fécondation</button>
+            <button class="nav-btn" data-section="segmentation"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Segmentation</button>
+            <button class="nav-btn" data-section="nidation"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Nidation</button>
+            <button class="nav-btn" data-section="placentation"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Placentation</button>
+            <button class="nav-btn" data-section="conclusion"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusion</button>
+        </div>
+    </nav>
+    <main class="main">
+        <section id="overview" class="section active">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><h2>Vue d'ensemble</h2></div>
+                <p>Ce cours détaille les étapes fondamentales du développement embryonnaire : de la fécondation à la formation du placenta. La compréhension de ces mécanismes est essentielle pour l'étude de l'obstétrique.</p>
+                <h3>Points Clés</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>Période Embryonnaire</h4><ul><li>2 premiers mois</li><li>Embryogénèse</li><li>Formation des organes</li></ul></div>
+                    <div class="comparison-card"><h4>Fécondation</h4><ul><li>Fusion gamètes</li><li>Formation du zygote</li><li>Stade morula → blastocyste</li></ul></div>
+                    <div class="comparison-card"><h4>Placenta</h4><ul><li>Échanges mère-fœtus</li><li>Barrière sélective</li><li>Organe endocrine</li></ul></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="objectifs" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><h2>Objectifs du Cours</h2></div>
+                <div class="alert-box success">
+                    <h4>À l'issue de ce cours, vous devrez être capable de :</h4>
+                    <ul style="margin-top: 0.75rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Connaître la définition de la fécondation</li>
+                        <li>Savoir définir la nidation</li>
+                        <li>Connaître le phénomène de formation du placenta</li>
+                    </ul>
+                </div>
+                <h3>Introduction</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Période embryonnaire fondamentale:</strong> 2 premiers mois → Embryogénèse</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Période fœtale:</strong> phénomènes de maturation → Morphogénèse et organogénèse</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="rappels" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h2>Rappels : Ovogenèse</h2></div>
+                <h3>Définition</h3>
+                <p>L'ovogenèse est le processus de formation des ovocytes (gamètes féminins) dans les ovaires.</p>
+                
+                <h3>Chronologie</h3>
+                <div class="two-column">
+                    <div>
+                        <div class="alert-box info">
+                            <h4>Période Embryonnaire</h4>
+                            <p>Pendant la vie embryonnaire : commencement de la gamétogenèse</p>
+                            <p style="margin-top: 0.5rem;">Les ovogonies effectuent leur <strong>1ère division méiotique</strong> (3ème mois de grossesse) qui reste inachevée jusqu'à l'adolescence.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="alert-box warning">
+                            <h4>À l'Adolescence</h4>
+                            <p>Finalisation de la 1ère division méiotique</p>
+                            <p style="margin-top: 0.5rem;">Début de la 2ème division qui se termine à la fécondation de l'ovocyte.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3> Implications Cliniques</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>La femme naît avec un stock fini d'ovocytes (pas de新的 follicules après la naissance)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Chaque ovocyte est potentiellement viable pendant des décennies (jusq'à la ménopause)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Le risque d'anomalies chromosomiques augmente avec l'âge maternel (plus de temps pour accumuler mutations)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="cycle" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Cycle Sexuel Féminin et sa Régulation</h2></div>
+                
+                <h3>Axes de Régulation</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>Hypothalamus</h4><ul><li>Libère GnRH</li><li>Libération cyclique</li><li>Contrôle hypophyse</li></ul></div>
+                    <div class="comparison-card"><h4>Hypophyse</h4><ul><li>FSH</li><li>LH</li><li>Gonadotrophines</li></ul></div>
+                    <div class="comparison-card"><h4>Ovaire</h4><ul><li>Œstrogènes</li><li>Progestérone</li><li>Inhibine</li></ul></div>
+                </div>
+
+                <h3>Mécanisme</h3>
+                <div class="alert-box success">
+                    <h4>Au cours du cycle menstruel</h4>
+                    <ol style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Libération cyclique d'hormones hypothalamiques</li>
+                        <li>Ces hormones entraînent la libération de gonadotrophines (FSH et LH) par l'hypophyse</li>
+                        <li>Ces hormones permettent aux follicules d'arriver à maturité</li>
+                        <li>Les follicules primaires se développent et finissent par libérer l'ovocyte arrivé à maturité</li>
+                        <li>L'ovocyte atteint les trompes où il sera fécondé</li>
+                        <li>Les follicules entrainent la libération des œstrogènes et de la progestérone</li>
+                    </ol>
+                </div>
+
+                <h3>Effets sur l'Endomètre</h3>
+                <div class="two-column">
+                    <div>
+                        <div class="alert-box info">
+                            <h4>Phase Proliférative</h4>
+                            <p>Sous action des œstrogènes (produits par le follicule en croissance).</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="alert-box warning">
+                            <h4>Phase Sécrétoire</h4>
+                            <p>Sous action de la progestérone (produite par le corps jaune).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Variations Hormonales au Cours du Cycle</h3>
+                <table>
+                    <thead>
+                        <tr><th>Phase</th><th>FSH</th><th>LH</th><th>Œstrogènes</th><th>Progestérone</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Folliculaire</td><td>↑</td><td>Baseline</td><td>↑↑</td><td>Bas</td></tr>
+                        <tr><td>Ovulatoire</td><td>↓</td><td>↑↑ pic</td><td>Peak</td><td>Bas</td></tr>
+                        <tr><td>Lutéale</td><td>Bas</td><td>Baseline</td><td>↓</td><td>↑↑</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="fecondation" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h2>I. Fécondation</h2></div>
+                <h3>Définition</h3>
+                <div class="alert-box success">
+                    <h4>Fécondation</h4>
+                    <p>Formation d'œuf par fusion d'un ovule et d'un spermatozoïde. Nécessite maturation du follicule et du spermatozoïde.</p>
+                </div>
+
+                <h3>1. Maturation Folliculaire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Follicule primordial:</strong> ovocyte entouré de cellules folliculaires</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>À la naissance: <strong>1-2 millions</strong> de follicules primordiaux dans les ovaires</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>À la puberté: <strong>100.000</strong> follicules primordiaux restants</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Follicule primaire → secondaire → tertiaire → <strong>follicule mur (DE GRAAF)</strong></li>
+                </ul>
+
+                <h3>Structure du Follicule Mûr</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Cumulus:</strong> grande cavité folliculaire contenant le complexe ovocyte</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Corona Radiata:</strong> couche de cellules folliculaires la plus proche de l'ovocyte, forme la zone pellucide</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Espace périvitellin:</strong> accumule les réserves = granules corticaux</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Taille moyenne:</strong> 2,5 cm</li>
+                </ul>
+
+                <h3>2. Ovulation</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Ovocyte I se divise en <strong>ovocyte II + globule polaire</strong> (petite cellule qui dégénère)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Ovocyte II reste bloqué en <strong>phase 2 de la méiose (métaphase II)</strong></li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Follicule mûr se rompt → <strong>complexe cumulus-ovocyte</strong> récupéré par le pavillon tubaire</li>
+                </ul>
+
+                <h3>3. Phase Post-Ovulatoire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Cellules folliculeuses + thèque → <strong>cellules lutéales</strong></li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Forment masse jaune-rosée = <strong>CORPS JAUNE</strong></li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Persiste <strong>14 jours</strong>, puis dégénère si pas de fécondation</li>
+                </ul>
+
+                <h3>4. Spermatozoïdes</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Produits par les testicules, stockés dans les vésicules séminales</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Tête:</strong> noyau + acrosome (enzymes pour traverser l'ovocyte)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Col:</strong> pièce à l'origine des mouvements</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Flagelle:</strong> mitochondries source d'énergie</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Durée de vie: qq heures dans le liquide séminal, <strong>jusqu'à 48h</strong> dans le tractus génital féminin</li>
+                </ul>
+
+                <h3>Trajet des Spermatozoïdes</h3>
+                <div class="alert-box warning">
+                    <h4>Étapes de la migration</h4>
+                    <ol style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Dans le vagin acide : se liquéfient en 15 min</li>
+                        <li>Migrent rapidement vers le col alcalin</li>
+                        <li>La glaire cervicale ne laisse passer que <strong>1-2%</strong> des spz (1-2 millions)</li>
+                        <li>Un grand nombre est détruit par phagocytose dans l'utérus</li>
+                        <li>Seuls les plus mobiles atteignent la trompe</li>
+                    </ol>
+                </div>
+
+                <h3>5. Mécanisme de Fécondation</h3>
+                <div class="alert-box info">
+                    <h4>Étapes de la fécondation</h4>
+                    <ol style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Le spermatozoïde traverse le cumulus et pénètre la zone pellucide</li>
+                        <li>Noyau de l'ovocyte (en 2ème division méiotique) termine cette division</li>
+                        <li>Le 2ème globule polaire apparaît dans l'espace périvitellin</li>
+                        <li>Formation de 2 pronucléus : <strong>pronucleus mâle + femelle</strong></li>
+                        <li>Fusion des pronucléi = début de la division de l'œuf (segmentation)</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="segmentation" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>II. Segmentation</h2></div>
+                <h3>Définition</h3>
+                <p>Première phase du développement embryonnaire : série de divisions de l'œuf en petites cellules appelées <strong>blastomères</strong>.</p>
+
+                <h3>Chronologie</h3>
+                <table>
+                    <thead>
+                        <tr><th>Stade</th><th>Nombre de cellules</th><th>Moment</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Morula</strong></td><td>15-50 cellules</td><td>J3-J4</td></tr>
+                        <tr><td><strong>Blastocyste</strong></td><td>50-100 cellules</td><td>J5-J6</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="alert-box info">
+                    <h4>Localisation</h4>
+                    <p>La segmentation se déroule en partie dans la trompe, en partie dans la cavité utérine.</p>
+                </div>
+
+                <h3>Phase Bicellulaire</h3>
+                <p>Première division après fécondation: l'ovocyte II donne 2 cellules (phase bicellulaire). Cette phase marque le début de la multiplication cellulaire rapide.</p>
+            </div>
+        </section>
+
+        <section id="nidation" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h2>III. Nidation (Implantation)</h2></div>
+                <h3>Définition</h3>
+                <p>Processus par lequel le blastocyste s'implante dans la muqueuse utérine (endomètre).</p>
+
+                <h3>Chronologie Détaillée</h3>
+                <table>
+                    <thead>
+                        <tr><th>Jour</th><th>Événement</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>J+3</strong></td><td>Blastocyste libre dans la cavité utérine</td></tr>
+                        <tr><td><strong>J+6</strong></td><td>Perte de la zone pellucide ("éclosion"), contact trophoblaste/endomètre</td></tr>
+                        <tr><td><strong>J+7</strong></td><td>Erosion de l'endomètre par des enzymes</td></tr>
+                        <tr><td><strong>J+8</strong></td><td>50% du blastocyste enfoui dans l'endomètre</td></tr>
+                        <tr><td><strong>J+10</strong></td><td>100% du blastocyste enfoui dans l'endomètre</td></tr>
+                        <tr><td><strong>J+12-14</strong></td><td>Implantation complète, développement du placenta begins</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Processus d'Implantation</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span>Le blastocyste perd sa zone pellucide ("éclosion" ou hatching)</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span>Le trophoblaste entre en contact direct avec l'endomètre</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Phase d'invasion:</strong> le syncytiotrophoblaste lyse les cellules endométriales</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Le blastocyste secrete des enzymes pour penetrates l'endomètre</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>La decidua réaction uterine est nécessaire pour une nidation réussie</li>
+                </ul>
+
+                <div class="alert-box warning">
+                    <h4>Conditions nécessaires à la nidation</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Endomètre réceptif (fenêtre d'implantation)</li>
+                        <li>Blastocyste viable et sain</li>
+                        <li>Communication embryon-mère adequate</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="placentation" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h2>IV. Placentation</h2></div>
+
+                <h3>1. Annexes de l'Embryon</h3>
+                <div class="two-column">
+                    <div>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Allantoïde:</strong> petit diverticule qui permet la différenciation des vaisseaux du cordon ombilical</li>
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Sac vitellin:</strong> siège de cellules germinales primordiales avant leur migration vers les gonades</li>
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span>CHS (Cellules Hematopoïétiques Stem) à l'origine de toutes les lignées sanguines se forment dans sa paroi</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Amnios:</strong> sac qui entoure l'embryon, rempli de liquide amniotique</li>
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Rôle: protection contre les chocs physiques et isolement thermique</li>
+                            <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Chorion:</strong> contribue à former la partie embryonnaire du placenta (villosités choriales)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>2. Irrigation Placentaire</h3>
+                <div class="alert-box success">
+                    <h4>Syncytiotrophoblaste</h4>
+                    <p>Tissu syncytial formé par le trophoblaste. Il se creuse de lacunes remplies de sang maternel (chambres placentaires) par destruction des capillaires de la paroi endométriale. Forme des plis à l'origine de villosités placentaires qui baignent dans le sang maternel.</p>
+                </div>
+
+                <h4>Circulation Placentaire</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Côté embryonnaire:</strong> capillaires embryonnaires se développent dans les villosités placentaires et se raccorderont à l'embryon par les vaisseaux du cordon ombilical</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Côté maternel:</strong> les vaisseaux maternels到底 dans les chambres villositaires</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Le sang maternel reste séparé du sang fœtal par la surface des villosités = <strong>barrière placentaire</strong></li>
+                </ul>
+
+                <h3>3. Échanges Mère-Fœtus</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>Gazeux</h4><ul><li>O2 (diffusion simple)</li><li>CO2</li><li>Oui</li></ul></div>
+                    <div class="comparison-card"><h4>Métaboliques</h4><ul><li>Glucose (transport actif)</li><li>Acides aminés</li><li>Lipides</li><li>Urée</li></ul></div>
+                    <div class="comparison-card"><h4>Hormonaux</h4><ul><li>HCG</li><li>Œstrogènes</li><li>Progestérone</li><li>HPL</li></ul></div>
+                </div>
+
+                <div class="alert-box warning">
+                    <h4>Barrière Placentaaire</h4>
+                    <p>Le placenta est une <strong>barrière sélective</strong>:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Laisse passer: O2, CO2, glucose, électrolytes, hormones maternelles</li>
+                        <li>Bloque: IgM, plupart des agents pathogènes, mais PAS IgE, HIV (transmission possible)</li>
+                    </ul>
+                    <p style="margin-top: 0.5rem;"><strong>Rôle endocrine:</strong> Le placenta est un organe endocrine qui secrète HCG, œstrogènes et progestérone.</p>
+                </div>
+
+                <h3>4. Formation du Placenta - Chronologie</h3>
+                <table>
+                    <thead>
+                        <tr><th>Période</th><th>Événement</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>J+14</strong></td><td>Le syncytiotrophoblaste pénètre l'endomètre et érode les vaisseaux maternels</td></tr>
+                        <tr><td><strong>J18-21</strong></td><td>La circulation embryonnaire s'établit</td></tr>
+                        <tr><td><strong>Fin 2ème mois</strong></td><td>Les villosités disparaissent sauf au pôle de l'œuf en regard du myomètre</td></tr>
+                        <tr><td><strong>Fin 4ème mois</strong></td><td>Structure définitive du placenta constituée</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>Anatomie du Placenta</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Insertion:</strong> au fond utérin</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Bords:</strong> se continuent par des membranes (chorion et amnios)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Face maternelle:</strong> formée par les cotylédons (lobes villositaires)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Face fœtale:</strong> recouverte par l'amnios, les vaisseaux ombilicaux courent vers le cordon</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="conclusion" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h2>Conclusion</h2></div>
+                <div class="conclusion-box">
+                    <h2>Points Essentiels à Retenir</h2>
+                    <p>La formation du placenta et la nidation sont des processus fondamentaux pour le développement de la grossesse.</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Période embryonnaire:</strong> 2 premiers mois (embryogénèse)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Ovogenèse:</strong> commence dans la vie embryonnaire, se termine à la fécondation</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Fécondation:</strong> fusion des gamètes → zygote (trompe)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Segmentation:</strong> morula (J3-4) → blastocyste (J5-6)</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Nidation:</strong> blastocyste s'implante dans l'endomètre (J6-J10)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Placenta:</strong> organe d'échange etocrine (HCG, œstrogènes, progestérone)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Barrière placentaire:</strong> sélective mais pas absolue (certains pathogènes traversent)</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <button class="scroll-top" onclick="scrollToTop()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
+    <script>document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})})});function toggleTheme(){const html=document.documentElement;const isDark=html.getAttribute('data-theme')==='dark';html.setAttribute('data-theme',isDark?'light':'dark');const sunIcon=document.querySelector('.sun-icon');const moonIcon=document.querySelector('.moon-icon');if(isDark){sunIcon.style.display='block';moonIcon.style.display='none'}else{sunIcon.style.display='none';moonIcon.style.display='block'}}function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}window.addEventListener('scroll',()=>{const scrollTop=document.querySelector('.scroll-top');if(window.scrollY>300){scrollTop.classList.add('visible')}else{scrollTop.classList.remove('visible')}});if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');document.querySelector('.sun-icon').style.display='none';document.querySelector('.moon-icon').style.display='block'}</script>
+</body>
+</html>

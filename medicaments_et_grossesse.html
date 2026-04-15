@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médicaments et Grossesse - Cours d'Obstétrique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #7C3AED; --primary-dark: #5B21B6; --primary-light: #A78BFA; --primary-bg: #EDE9FE; --secondary: #059669; --secondary-bg: #D1FAE5; --accent: #059669; --accent-bg: #D1FAE5; --warning: #F59E0B; --warning-bg: #FEF3C7; --danger: #DC2626; --danger-bg: #FEE2E2; --info: #6366F1; --info-bg: #E0E7FF; --bg: #F5F5F4; --surface: #FFFFFF; --text: #1C1917; --text-muted: #78716C; --text-light: #A8A29E; --border: #E7E5E4; --border-light: #F5F5F4; --radius: 20px; --radius-sm: 12px; --radius-lg: 28px; --radius-full: 9999px; --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1); --clay-shadow: 10px 10px 20px rgba(0,0,0,0.07), -10px -10px 20px rgba(255,255,255,0.95); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.05), -6px -6px 12px rgba(255,255,255,0.8); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.08), -15px -15px 30px rgba(255,255,255,0.95); --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.05), inset -6px -6px 12px rgba(255,255,255,0.8); --clay-hover: 12px 12px 24px rgba(0,0,0,0.08), -12px -12px 24px rgba(255,255,255,0.95); }
+        [data-theme="dark"] { --primary: #A78BFA; --primary-dark: #7C3AED; --primary-light: #C4B5FD; --primary-bg: #2E1065; --secondary-bg: #064E3B; --accent-bg: #064E3B; --warning-bg: #451A03; --danger-bg: #450A0A; --info-bg: #312E81; --bg: #18181B; --surface: #27272A; --text: #FAFAFA; --text-muted: #A1A1AA; --text-light: #71717A; --border: #3F3F46; --border-light: #27272A; --clay-shadow: 10px 10px 20px rgba(0,0,0,0.4), -10px -10px 20px rgba(50,50,50,0.5); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.35), -6px -6px 12px rgba(45,45,45,0.45); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.45), -15px -15px 30px rgba(55,55,55,0.55); --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.35), inset -6px -6px 12px rgba(45,45,45,0.35); --clay-hover: 12px 12px 24px rgba(0,0,0,0.5), -12px -12px 24px rgba(60,60,60,0.6); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(145deg, #7C3AED 0%, #5B21B6 50%, #4C1D95 100%); color: white; padding: 3rem 1.5rem; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .header h1 { font-size: clamp(1.75rem,5vw,2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .header p { font-size: 1.125rem; opacity: 0.9; }
+        .header-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: var(--radius-full); font-size: 0.875rem; backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); }
+        .back-hub, .theme-toggle { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border: none; border-radius: var(--radius-full); color: white; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all var(--transition); backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); min-height: 44px; text-decoration: none; }
+        .back-hub:hover, .theme-toggle:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .back-hub svg, .theme-toggle svg { width: 18px; height: 18px; }
+        .nav-container { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        [data-theme="dark"] .nav-container { background: rgba(39,39,42,0.95); }
+        .nav { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border: none; background: var(--surface); color: var(--text-muted); font-size: 0.875rem; font-weight: 500; cursor: pointer; border-radius: var(--radius); white-space: nowrap; transition: all var(--transition); min-height: 44px; box-shadow: var(--clay-shadow-sm); }
+        .nav-btn:hover { color: var(--text); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: var(--clay-shadow); }
+        .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: var(--clay-shadow); transition: all var(--transition); border: none; }
+        .card:hover { box-shadow: var(--clay-hover); transform: translateY(-2px); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+        .card-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .card-icon svg { width: 24px; height: 24px; }
+        .card-icon.primary { background: var(--primary-bg); color: var(--primary); }
+        .card-icon.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .card-icon.warning { background: var(--warning-bg); color: var(--warning); }
+        .card-icon.danger { background: var(--danger-bg); color: var(--danger); }
+        .card-icon.info { background: var(--info-bg); color: var(--info); }
+        .card h2 { font-size: 1.25rem; font-weight: 700; }
+        .card h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
+        .card h4 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .card p { color: var(--text-muted); margin-bottom: 0.75rem; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; margin: 1rem 0; }
+        .comparison-card { background: var(--bg); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--clay-shadow-sm); transition: all var(--transition); border: none; }
+        .comparison-card:hover { box-shadow: var(--clay-shadow); transform: translateY(-2px); }
+        .comparison-card h4 { font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--text-muted); }
+        .comparison-card li { padding: 0.25rem 0; }
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+        .list { list-style: none; }
+        .list li { padding: 0.625rem 0; border-bottom: 1px solid var(--border-light); display: flex; align-items: flex-start; gap: 0.75rem; color: var(--text-muted); }
+        .list li:last-child { border-bottom: none; }
+        .list-bullet { width: 10px; height: 10px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .badge { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; box-shadow: var(--clay-shadow-sm); }
+        .badge.primary { background: var(--primary-bg); color: var(--primary); }
+        .badge.warning { background: var(--warning-bg); color: var(--warning); }
+        .badge.danger { background: var(--danger-bg); color: var(--danger); }
+        .alert-box { background: var(--danger-bg); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; border-left: 6px solid var(--danger); }
+        .alert-box.warning { background: var(--warning-bg); border-left-color: var(--warning); }
+        .alert-box.info { background: var(--primary-bg); border-left-color: var(--primary); }
+        .alert-box.success { background: var(--secondary-bg); border-left-color: var(--secondary); }
+        .alert-box h4 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .alert-box p { margin-bottom: 0; }
+        .scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 52px; height: 52px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--clay-shadow); opacity: 0; transform: translateY(20px); transition: all var(--transition); }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .scroll-top svg { width: 24px; height: 24px; }
+        .conclusion-box { background: linear-gradient(145deg,#7C3AED 0%,#5B21B6 100%); color: white; padding: 2.5rem; border-radius: var(--radius-lg); text-align: center; margin: 1.5rem 0; box-shadow: var(--clay-shadow-lg); }
+        .conclusion-box h2 { color: white; margin-bottom: 0.75rem; }
+        .conclusion-box p { color: rgba(255,255,255,0.95); font-size: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: var(--bg); font-weight: 600; color: var(--text); }
+        td { color: var(--text-muted); }
+        tr:hover td { background: var(--border-light); }
+        .highlight-box { background: var(--primary-bg); border-left: 4px solid var(--primary); padding: 1rem; margin: 1rem 0; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+        @media (max-width:768px) { .header { padding: 1.5rem 1rem; } .header h1 { font-size: 1.5rem; } .header-top { flex-direction: column; gap: 1rem; } .main { padding: 1rem; } .card { padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; } .comparison-grid { grid-template-columns: 1fr; } .nav-container { padding: 0.25rem; } .nav-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; } .scroll-top { bottom: 1rem; right: 1rem; width: 44px; height: 44px; } .two-column { grid-template-columns: 1fr; } table { font-size: 0.8rem; } }
+        @media print { .nav-container, .scroll-top, .theme-toggle, .back-hub { display: none; } .section { display: block !important; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>Médicaments et Grossesse</h1>
+                    <p>Pr ALAMI - Chef de Service CSR Rabat</p>
+                    <span class="header-badge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>14/04/2026</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="index.html" class="back-hub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg><span>Hub</span></a>
+                    <button class="theme-toggle" onclick="toggleTheme()"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Mode</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" data-section="overview"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Plan</button>
+            <button class="nav-btn" data-section="intro"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Introduction</button>
+            <button class="nav-btn" data-section="historique"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Historique</button>
+            <button class="nav-btn" data-section="physio"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Physiopathologie</button>
+            <button class="nav-btn" data-section="placentaire"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Passage Placentaire</button>
+            <button class="nav-btn" data-section="antiepileptiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12h8"/></svg>Anti-Épileptiques</button>
+            <button class="nav-btn" data-section="anxio"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Anxiolytiques</button>
+            <button class="nav-btn" data-section="neuroleptiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Neuroleptiques</button>
+            <button class="nav-btn" data-section="antidepresseurs"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Antidépresseurs</button>
+            <button class="nav-btn" data-section="antihypertenseurs"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Anti-HTA</button>
+            <button class="nav-btn" data-section="antalgiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Antalgiques</button>
+            <button class="nav-btn" data-section="anticoagulants"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>Anticoagulants</button>
+            <button class="nav-btn" data-section="antidiabetiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Antidiabétiques</button>
+            <button class="nav-btn" data-section="antiacneiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Anti-Acnéiques</button>
+            <button class="nav-btn" data-section="antibiotiques"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Antibiotiques</button>
+            <button class="nav-btn" data-section="hormonaux"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Hormonaux</button>
+            <button class="nav-btn" data-section="vaccins"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>Vaccins</button>
+            <button class="nav-btn" data-section="preconceptionnel"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>CAT Pré-Concept.</button>
+            <button class="nav-btn" data-section="recommandations"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Recommandations</button>
+        </div>
+    </nav>
+    <main class="main">
+        <section id="overview" class="section active">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><h2>Plan Général du Cours</h2></div>
+                <ol style="list-style: decimal; padding-left: 1.5rem; color: var(--text-muted);">
+                    <li style="padding: 0.5rem 0;">Introduction et situation du problème</li>
+                    <li style="padding: 0.5rem 0;">Physiopathologie
+                        <ul style="list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Périodes de développement</li>
+                            <li>Pharmacocinétique</li>
+                            <li>Passage placentaire</li>
+                        </ul>
+                    </li>
+                    <li style="padding: 0.5rem 0;">Classes thérapeutiques</li>
+                    <li style="padding: 0.5rem 0;">Vaccins usuels</li>
+                    <li style="padding: 0.5rem 0;">Recommandations générales</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="intro" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><h2>Introduction</h2></div>
+                <h3>Définitions</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Tératogène:</strong> substance, médicament, agent polluant ou infectieux susceptible de perturber le développement de l'embryon ou du fœtus</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Perturbateur endocrinien:</strong> substance qui interfère avec le fonctionnement endocrinien</li>
+                </ul>
+                <h3>Épidémiologie</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>Malformations Congénitales</h4><ul><li>3% de la population générale</li><li>50% des cas: étiologie retrouvée</li><li>4-5%: causes médicamenteuses et toxiques</li></ul></div>
+                    <div class="comparison-card"><h4>Exposition Médicamenteuse</h4><ul><li>5 médicaments en moyenne par femme</li><li>30% par automédication</li><li>Période à risque: femme et médecin ignorent la grossesse</li></ul></div>
+                </div>
+                <div class="alert-box warning">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>Point Important</h4>
+                    <p>La + grave des expositions ne provoque jamais 100% de malformations (max 20 à 30%). Le bénéfice de certains traitements pendant la grossesse doit toujours être évalué.</p>
+                </div>
+                <h3>La Notice du VIDAL</h3>
+                <div class="highlight-box">
+                    <p style="font-style: italic; margin: 0;">« bien que les études tératologiques effectuées sur les animaux n'aient pas mis en évidence d'effet tératogène comme pour les autres médicaments, on ne doit cependant administrer cette substance au cours de la grossesse ou pendant l'allaitement que dans le cas de réelle nécessité et sous contrôle direct du médecin »</p>
+                </div>
+                <p style="color: var(--text-muted);">La notice du VIDAL nous laisse trop souvent dans l'incertitude.</p>
+            </div>
+        </section>
+
+        <section id="historique" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h2>Historique - Le Cas Thalidomide</h2></div>
+                <div class="alert-box danger">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>悲剧 - Catastrophe Historique</h4>
+                    <p><strong>Thalidomide:</strong> hypnotique, sédatif et anti-nauséeux utilisé de <strong>1950 à 1961</strong></p>
+                    <p><strong>12 000 cas de malformations</strong> recensées:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Malformations cardiaques</li>
+                        <li>Malformations des membres</li>
+                        <li>Malformations rénales</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="physio" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h2>Physiopathologie - Pharmacocinétique</h2></div>
+                <h3>1. Absorption Gastro-Intestinale</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Augmentation du temps de vidange gastrique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Diminution du péristaltisme intestinal +++</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Augmentation du pH gastrique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Vomissements</li>
+                </ul>
+                <h3>2. Absorption Pulmonaire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Paramètres physiologiques modifiés pendant la grossesse</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Quantités totales inhalées augmentent</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Transfert des gaz semble ralenti (capacité de diffusion du CO2 diminue)</li>
+                </ul>
+                <h3>3. Distribution</h3>
+                <div class="alert-box info">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>Modifications majeures</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Augmentation du débit cardiaque de près de 50% dès la fin du 1er trimestre</li>
+                        <li>Augmentation du volume circulant de 40 à 50% (max à 30-34 SA)</li>
+                        <li>Augmentation du compartiment aqueux intra et extracellulaire</li>
+                        <li>Débit régionaux augmentés: peau, reins, poumons, utérus</li>
+                        <li>Augmentation de la masse adipeuse (impacte médicaments liposolubles: amiodarone, diazépam)</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem; font-weight: 600;">Conséquence: dilution des substances et augmentation du volume de distribution (et donc de la demi-vie d'élimination)</p>
+                </div>
+                <h3>4. Élimination</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Métabolisme hépatique:</strong> variable chez la femme enceinte</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Élimination rénale très augmentée</strong> (accélération de la filtration glomérulaire et de l'excrétion)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Pas de nécessité de modifier les doses +++</strong></li>
+                </ul>
+                <h3>5. Pharmacocinétique Fœtale</h3>
+                <div class="two-column">
+                    <div>
+                        <h4>Métabolisme Fœtal</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Oxydoréduction en place tôt (5°-6°semaine)</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Glycuroconjugaison presque nulle jusqu'à terme</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Problème des métabolites actifs</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Distribution Fœtale</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Circulation particulière</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Distribution rapide aux organes cibles</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Shunt partiel du foie</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Circuit de la circulation pulmonaire</li>
+                        </ul>
+                    </div>
+                </div>
+                <h4>Élimination Fœtale</h4>
+                <p>Passe essentiellement par la mère (l'organisme maternel est "l'organe épurateur" du fœtus)</p>
+            </div>
+        </section>
+
+        <section id="placentaire" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Passage Trans-Placentaire</h2></div>
+                <div class="alert-box warning">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>Le placenta n'est pas une barrière</h4>
+                    <p>Surface d'échange augmente tout au long de la grossesse.</p>
+                </div>
+                <h3>Mécanismes de Passage</h3>
+                <p>Critères identiques à ceux des autres passages transmembranaires: <strong>diffusion passive le + souvent +++</strong></p>
+                <h3>Le passage augmente avec:</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Le petit poids moléculaire</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Le faible degré d'ionisation</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>La lipo-solubilité</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>La dose administrée</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>La liaison aux protéines chez la mère</li>
+                </ul>
+                <h3>Périodes d'Exposition</h3>
+                <div class="two-column">
+                    <div>
+                        <h4>1. Avant l'Implantation (J0 à J12)</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Échanges pauvres avec la mère</li>
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Rôle des médicaments faible</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Effet du "tout ou rien" +++</li>
+                        </ul>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Tenir compte de la ½ vie du médicament pouvant conduire à une exposition supérieure à la durée de prise</p>
+                    </div>
+                    <div>
+                        <h4>2. Période Embryonnaire (J13-J56)</h4>
+                        <div class="alert-box danger">
+                            <h4>Période de risque MAX +++</h4>
+                            <p>Organogenèse - malformations irréversibles</p>
+                        </div>
+                    </div>
+                </div>
+                <h4>3. Période Fœtale (Fin 2e mois – Accouchement)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Période de croissance, de maturation histologique et enzymatique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Agression peut entraîner: <strong>RCIU, anomalies fonctionnelles temporaires ou définitives, cancérogenèse à distance</strong></li>
+                </ul>
+                <p style="font-style: italic; color: var(--text-muted);">Ces troubles de la maturation sont souvent difficiles à déceler à la naissance mais peuvent apparaître à distance avec le développement psychomoteur de l'enfant.</p>
+                <h4>4. Période Néonatale</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Pendant la vie intra-utérine l'organisme maternel est "l'organe épurateur" du fœtus</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>À la naissance l'enfant est seul avec ses fonctions d'épuration partiellement matures</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>½ vie d'élimination est <strong>2 à 4 fois plus longue</strong> chez le NN que chez l'adulte… encore plus long chez le prématuré</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Risques avec les B-bloquants: bradycardie néonatale, hypo glycémie</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Risque de syndrome de sevrage +++</li>
+                </ul>
+                <h4>5. Passage dans le Lait Maternel</h4>
+                <p>Formules spécifiques pour calculer le pourcentage de médicament qui passe</p>
+            </div>
+        </section>
+
+        <section id="antiepileptiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><h2>Anti-Épileptiques</h2></div>
+                <div class="alert-box danger">
+                    <h4>Tous les antiépileptiques traversent la barrière placentaire</h4>
+                    <p><strong>Risque malformatif de 2 à 3 fois</strong> celui de la population générale</p>
+                </div>
+                <h3>Dépakine (Acide Valproïque)</h3>
+                <div class="alert-box danger">
+                    <h4>Risque très élevé +++</h4>
+                    <p>Entraîne un <strong>syndrome polymalformatif dans 9 à 15%</strong> des cas en moyenne</p>
+                    <p>Ce risque est significativement plus élevé comparé à tous les autres antiépileptiques ou thymorégulateurs</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Anomalies de fermeture du tube neural</strong> (1 à 2%)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Malformations cardiaques</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Dysmorphie faciale:</strong> oreilles bas-implantées, petit nez, hypertélorisme, fente labio-palatine</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Risque de syndrome hémorragique néonatal</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Anomalies cognitives et neuro-comportementales</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Environ 2 à 3% de la dose maternelle passe dans le lait (allaitement accepté sous conditions)</li>
+                </ul>
+                <h3>Di-Hydan (Phénytoïne)</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>RCIU</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Anomalies cranio-faciales:</strong> microcéphalie, hypertélorisme, implantation basse des cheveux, oreilles mal ourlées</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Retard psychomoteur</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Hémorragies néonatales par hypovitaminose K</strong></li>
+                </ul>
+                <h3>Tégrétol (Carbamazépine) & Gardénal (Phénobarbital)</h3>
+                <div class="alert-box warning">
+                    <h4>Risque d'hémorragie néonatale +++</h4>
+                </div>
+                <h3>Conduite à Tenir</h3>
+                <div class="two-column">
+                    <div>
+                        <h4>Généralités</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Programmer la pregnancy +++</strong></li>
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span>Monothérapie avec la plus petite dose efficace</li>
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span>Répartition la plus étalée possible de la dose journalière</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Pour Dépakine & Tégrétol</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Acide folique <strong>4 mg/j</strong> 2 mois avant la conception et pendant le 1er mois de G</li>
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Échographie T2 détaillée (Tube neural +++)</li>
+                        </ul>
+                    </div>
+                </div>
+                <h4>Pour Tégrétol, Gardénal, Di-Hydan</h4>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Mère</h4>
+                        <ul>
+                            <li>Vitamine K1: 10 à 20 mg/j les 15 jours précédant l'accouchement</li>
+                            <li>Vitamine D2: 1000 U/j pendant le dernier trimestre</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Nouveau-né</h4>
+                        <ul>
+                            <li>Vitamine K1: <strong>1 mg IM ou IVL</strong> à la naissance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="anxio" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h2>Anxiolytiques - Benzodiazépines</h2></div>
+                <h3>La prise en fin de grossesse</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Imprégnation néonatale</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Aplatissement des courbes de RCF</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Hypotonie, troubles de la succion</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Détresse respiratoire</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Syndrome de sevrage</strong></li>
+                </ul>
+                <h3>Conduite à Tenir</h3>
+                <div class="alert-box info">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>En fin de G: privilégier les benzodiazépines à demi-vie courte</h4>
+                    <p>Prévoir prise en charge pédiatrique</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="neuroleptiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><h2>Neuroleptiques</h2></div>
+                <div class="alert-box success">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>HALDOL et LARGACTIL ne sont pas tératogènes</h4>
+                </div>
+                <h3>Effets Secondaires chez le Nouveau-né</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Syndrome extra-pyramidal</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Signes atropiniques</li>
+                </ul>
+                <h3>Conduite à Tenir</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Utiliser préférentiellement le <strong>LARGACTIL</strong> ou l'<strong>HALDOL</strong> pendant la grossesse à doses faibles</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Prévoir prise en charge pédiatrique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Surveiller la TA maternelle (risque d'hypotensions)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="antidepresseurs" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h2>Antidépresseurs</h2></div>
+                <h3>ISRS - Inhibiteurs Sélectifs de la Recapture de la Sérotonine</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Paroxétine (Deroxat):</strong> anomalies cardiaques</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Autres ISRS: surveillance</li>
+                </ul>
+                <h3>IMAO - Inhibiteurs de la Mono-Amine Oxidase</h3>
+                <p style="color: var(--text-muted);">Suspicion d'effet tératogène chez animal et homme</p>
+                <h3>Li Forte (Lithium)</h3>
+                <div class="alert-box warning">
+                    <h4>Suspicion d'effet tératogène</h4>
+                    <p>Malformations cardiaques +++</p>
+                </div>
+                <h3>Conduite à Tenir</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Pas d'arrêt brutal du traitement</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Pas d'argument inquiétant au plan tératogène</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Diminuer les posologies si possible en fin de G</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Prévoir accueil du NN par pédiatre</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Privilégier l'approche non médicamenteuse</li>
+                </ul>
+                <div class="alert-box info">
+                    <h4>Aspect très important</h4>
+                    <p><strong>Dépistage de la dépression du post-partum ++++</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="antihypertenseurs" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Anti-Hypertenseurs</h2></div>
+                <h3>Médicaments de Choix</h3>
+                <div class="alert-box success">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>Aldomet (Méthyldopa) - Médicament de choix</h4>
+                </div>
+                <h3>Bêtabloquants</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Pas tératogènes</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Mais à éviter du fait du retentissement néonatal:</li>
+                    <li style="padding-left: 2rem;">- Hypoglycémie</li>
+                    <li style="padding-left: 2rem;">- Bradycardie</li>
+                    <li style="padding-left: 2rem;">- Rarement insuffisance cardiaque aiguë</li>
+                </ul>
+                <div class="alert-box warning">
+                    <h4>CAT: Surveillance NN 3 à 5 jours</h4>
+                    <p>Glycémie, fréquence cardiaque, TA</p>
+                </div>
+                <h3>IEC - Inhibiteurs de l'Enzyme de Conversion</h3>
+                <div class="alert-box danger">
+                    <h4>CI surtout au 2° et 3° trimestre</h4>
+                    <p>Mécanisme d'action peut entraîner:</p>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Oligoanurie</li>
+                        <li>Oligoamnios (risque d'hypoplasie pulmonaire)</li>
+                        <li>Insuffisance rénale fœtale</li>
+                    </ul>
+                </div>
+                <p style="color: var(--text-muted);"><strong>CAT:</strong> Les remplacer le plus tôt possible par autre anti-HTA</p>
+                <h3>Inhibiteurs Calciques</h3>
+                <p style="color: var(--text-muted);">Ne semblent pas poser de problème, au moins pour une administration courte durée</p>
+                <h3>Antagonistes de l'Angiotensine</h3>
+                <p style="color: var(--text-muted);">Recul insuffisant</p>
+                <h3>Diurétiques</h3>
+                <div class="alert-box danger">
+                    <h4>CI +++</h4>
+                    <p>Risque d'ischémie fœto-placentaire et d'hypotrophie fœtale</p>
+                    <p>Indiqués uniquement en cas d'insuffisance cardiaque congestive</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="antalgiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><h2>Antalgiques</h2></div>
+                <h3>Paracétamol</h3>
+                <div class="alert-box success">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>Médicament de choix</h4>
+                </div>
+                <h3>Aspirine</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Possible jusqu'à 36 SA (prévention de PE chez patiente à risque)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Se méfier après 36 SA: anomalies de l'hémostase, HTAP</li>
+                </ul>
+                <h3>AINS - Anti-Inflammatoires Non Stéroïdiens</h3>
+                <div class="alert-box danger">
+                    <h4>CI - Contre-indiqués</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Fermeture prématurée du canal artériel</li>
+                        <li>Insuffisance cardiaque droite par HTAP</li>
+                        <li>Oligoanurie, oligoamnios, insuffisance rénale</li>
+                    </ul>
+                </div>
+                <div class="alert-box warning">
+                    <h4>Prévenir les femmes des risques de l'automédication</h4>
+                    <p style="color: var(--text-muted);">Douleurs lombaires, soins dentaires, sinusites…</p>
+                </div>
+                <h3>Morphiniques</h3>
+                <div class="alert-box warning">
+                    <h4>Risque d'un syndrome de sevrage en cas de prise au 3e trimestre</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="anticoagulants" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg></div><h2>Anticoagulants Oraux</h2></div>
+                <h3>1er Trimestre</h3>
+                <div class="alert-box danger">
+                    <h4>Tératogènes</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>FCS</li>
+                        <li><strong>Syndrome malformatif</strong> (fréquence = 5 à 10%):
+                            <ul>
+                                <li>Hypoplasie nasale</li>
+                                <li>Troubles respiratoires</li>
+                                <li>Anomalies des phalanges distales</li>
+                                <li>Épiphyses ponctuées</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <h3>2e et 3e Trimestre</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Risques d'hémorragies intracérébrales</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Microcéphalie, hydrocéphalies, atrophies optiques</li>
+                </ul>
+                <h3>Conduite à Tenir</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Éviter la prescription des anticoagulants oraux (au 1er T, possible au 2e T en cas de valve cardiaque mécanique)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Si G débutante sous anticoagulants oraux prévoir échographie du massif facial, du squelette et du cerveau</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Faire un relais par héparine ou HBPM (Novex) ou Calciparine en fin de grossesse</li>
+                </ul>
+                <div class="alert-box success">
+                    <h4>Avantages des HBPM/Héparine</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Pas de passage trans-placentaire</li>
+                        <li>Pas de risque malformatif</li>
+                        <li>Meilleure sécurité sur le plan du risque hémorragique maternel</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="antidiabetiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div><h2>Antidiabétiques</h2></div>
+                <h3>Biguanides - Metformine / Glucophage</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Pas d'effet malformatif connu chez l'animal</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Pas de données cliniques disponibles</li>
+                </ul>
+                <h3>Sulfamides - Amarel / Diamicron</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Effet malformatif possible chez l'animal</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Doutes sur de possibles effets malformatifs chez l'homme</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Le risque est probablement minime avec les sulfamides actuels à demi-vie courte</li>
+                </ul>
+                <h3>Conduite à Tenir</h3>
+                <div class="alert-box danger">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>PROGRAMMER LA GROSSESSE</h4>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Les risques sont liés au mauvais équilibre du diabète maternel (cardiopathies congénitales, macrosomie…)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Il est indispensable que le diabète soit correctement équilibré dans la période péri-conceptionnelle et pendant toute la grossesse</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Exiger une <strong>HbA1C inférieure à 6%</strong></li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>En cas de pregnancy débutée sous ADO pas de raison d'interrompre la grossesse</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Prendre le relais par l'<strong>insuline +++</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="antiacneiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><h2>Anti-Acnéiques - Rétinoïdes</h2></div>
+                <div class="alert-box danger">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>Hautement tératogènes</h4>
+                    <p>Malformations du SNC, oreille externe, cœur</p>
+                    <p style="font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem;">Fréquence des malformations: 25%</p>
+                </div>
+                <div class="alert-box danger">
+                    <h4>Grossesse = CI absolue</h4>
+                </div>
+                <h3>Conduite à Tenir</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>En cas d'exposition en début de G: <strong>IMG peut être justifiée</strong></li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Roaccutane:</strong> contraception débutée 1 mois avant et poursuivie 1 mois après arrêt du traitement</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Soriatane:</strong> éviter G dans les 2 ans suivant l'arrêt du traitement (accumulation tissulaire)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Contraception +++</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="antibiotiques" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><h2>Antibiotiques</h2></div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Antibiotique</th>
+                                <th>1er T</th>
+                                <th>2e T</th>
+                                <th>3e T</th>
+                                <th>Remarques</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Pénicillines / Céphalosporines</strong></td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Macrolides</strong></td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tétracyclines</strong></td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Dyschromie dentaire</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aminosides</strong></td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Ototoxicité (sauf Gentamycine)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Imidazolés</strong></td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--warning);">Tératome</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quinolones</strong></td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--danger);">Trouble croissance osseuse</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rifampicine</strong></td>
+                                <td style="color: var(--danger);">Non</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--secondary);">Oui</td>
+                                <td style="color: var(--warning);">Tératome</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="hormonaux" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><h2>Traitements Hormonaux</h2></div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Contraception orale:</strong> pas de risque</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Corticoïdes:</strong> non tératogène, risque RCIU si traitement prolongé à forte dose</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Lévothyrox:</strong> pas de risque</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Carbimazole (Néo Mercazole):</strong> à éviter</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>PTU (Propylthiouracile):</strong> Plus recommandé - inhibiteur de la synthèse des hormones thyroïdiennes et de la transformation périphérique de la Lévothyroxine (T4) en Liothyronine (T3)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Progestérone naturelle:</strong> non tératogène mais possibilité de cytolyse et de cholestase, pas d'indication au-delà de 12 SA +++</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="vaccins" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><h2>Vaccins</h2></div>
+                <h3>Vaccins Admis</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Tétanos</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Polio injectable (inactivé)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Grippe</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Hépatite B</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Hépatite A</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Vaccination anti-méningococcique</li>
+                </ul>
+                <h3>Vaccins Contre-indiqués - Contraception +++</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Les vaccins vivants: rubéole, BCG, varicelle</li>
+                </ul>
+                <div class="alert-box info">
+                    <h4>Point Important</h4>
+                    <p>L'administration d'un de ces vaccins à une femme enceinte n'est pas une indication d'IMG (aucun accident tératogène ou toxique n'a été décrit)</p>
+                </div>
+                <h3>Vaccins à Éviter</h3>
+                <p style="color: var(--text-muted);">Diphtérie, coqueluche, rage, rougeole, oreillons, fièvre jaune - en raison de réactions maternelles possibles (fièvre)</p>
+                <p style="color: var(--text-muted);">Pratiqués si la nécessité est plus forte que les inconvénients potentiels (fièvre jaune +++)</p>
+            </div>
+        </section>
+
+        <section id="preconceptionnel" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h2>CAT en Pré-Conceptuel</h2></div>
+                <h3>Si patiente avec traitement chronique</h3>
+                <div class="alert-box warning">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>NE JAMAIS ARRÊTER UN TRAITEMENT AU LONG COURS SANS AVIS SPECIALISTE +++</h4>
+                    <p>Épilepsie, anticoagulants, antidépresseurs…</p>
+                    <p>Demander un avis spécialisé afin d'arrêter ou de modifier le traitement avant la conception</p>
+                </div>
+                <h3>Acide Folique</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Femmes sans risques (AFTN)</h4>
+                        <ul>
+                            <li>0,4 mg par jour</li>
+                            <li>Commencer 4 semaines avant la conception</li>
+                            <li>Poursuivre 8 semaines après (DGS Août 2000)</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Femmes à risques (AFTN)</h4>
+                        <ul>
+                            <li><strong>4 mg par jour</strong></li>
+                            <li>Un mois avant et 3 mois après le début de la grossesse</li>
+                            <li>Épilepsie, traitement anti-épileptiques, diabétiques, antécédents d'anomalies morphologiques</li>
+                        </ul>
+                    </div>
+                </div>
+                <h3>Vaccinations</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Vérifier les vaccinations en particulier: tétanos, rubéole, hépatite B, varicelle</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Poser la question de la varicelle. Si la femme ne l'a jamais eu, le vaccin est souhaitable sous contraception de 2 mois</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Refaire si nécessaire la vaccination de la rubéole sous contraception de 2 mois</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="recommandations" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h2>Recommandations pendant la Grossesse</h2></div>
+                <div class="alert-box warning">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Principe de précaution: ne pas donner de médicament si possible</h4>
+                </div>
+                <h3>Si médicament nécessaire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Peser le pour et le contre</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Préférer les médicaments utilisés depuis longtemps</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Prudence +++ pendant les périodes les plus à risque</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Donner la dose la plus faible possible (pour minimiser l'exposition fœtale)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Décourager la prise de médicaments en vente libre</li>
+                </ul>
+                <h3>Règles importantes</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Si médicament tératogène: contraception efficace</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Éviter les toxiques: tabac, alcool, drogues</li>
+                </ul>
+                <div class="conclusion-box" style="margin-top: 2rem;">
+                    <h2>Conclusion</h2>
+                    <p>La prescription de médicaments pendant la grossesse nécessite une réflexion bénéfice-risque rigoureuse. La connaissance des effets tératogènes est essentielle pour la prise en charge des patientes.</p>
+                </div>
+                <h3 style="margin-top: 1.5rem;">Références</h3>
+                <ol style="padding-left: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <li style="padding: 0.25rem 0;">Médicaments et Grossesse - Dr ELEFAN, Centre de Rens. sur les Agents Tératogènes: CRAT, Hôpital Trousseau Paris</li>
+                    <li style="padding: 0.25rem 0;">Grossesse et Traitements - Dr Laurent Touzat, 2005</li>
+                    <li style="padding: 0.25rem 0;">Médicaments et Grossesse - Dr Marie France Legaziou, Collège MDS Lyon 2005</li>
+                    <li style="padding: 0.25rem 0;">Médicaments de la Femme Enceinte - Paul M. Tulkens, Dr Med. Lic. Sc. Biomed.</li>
+                    <li style="padding: 0.25rem 0;">Médicaments et Grossesse: Prescrire et Évaluer le Risque - CNGOF 2012</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+    <button class="scroll-top" onclick="scrollToTop()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
+    <script>document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})})});function toggleTheme(){const html=document.documentElement;const isDark=html.getAttribute('data-theme')==='dark';html.setAttribute('data-theme',isDark?'light':'dark');const sunIcon=document.querySelector('.sun-icon');const moonIcon=document.querySelector('.moon-icon');if(isDark){sunIcon.style.display='block';moonIcon.style.display='none'}else{sunIcon.style.display='none';moonIcon.style.display='block'}}function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}window.addEventListener('scroll',()=>{const scrollTop=document.querySelector('.scroll-top');if(window.scrollY>300){scrollTop.classList.add('visible')}else{scrollTop.classList.remove('visible')}});if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');document.querySelector('.sun-icon').style.display='none';document.querySelector('.moon-icon').style.display='block'}</script>
+</body>
+</html>

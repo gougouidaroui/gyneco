@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souffrance Fœtale Aiguë - Cours d'Obstétrique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #DC2626; --primary-dark: #991B1B; --primary-light: #F87171; --primary-bg: #FEE2E2; --secondary: #8B5CF6; --secondary-bg: #EDE9FE; --accent: #059669; --accent-bg: #D1FAE5; --warning: #F59E0B; --warning-bg: #FEF3C7; --danger: #DC2626; --danger-bg: #FEE2E2; --info: #6366F1; --info-bg: #E0E7FF; --bg: #F5F5F4; --surface: #FFFFFF; --text: #1C1917; --text-muted: #78716C; --text-light: #A8A29E; --border: #E7E5E4; --border-light: #F5F5F4; --radius: 20px; --radius-sm: 12px; --radius-lg: 28px; --radius-full: 9999px; --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1); --clay-shadow: 10px 10px 20px rgba(0,0,0,0.07), -10px -10px 20px rgba(255,255,255,0.95); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.05), -6px -6px 12px rgba(255,255,255,0.8); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.08), -15px -15px 30px rgba(255,255,255,0.95); --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.05), inset -6px -6px 12px rgba(255,255,255,0.8); --clay-hover: 12px 12px 24px rgba(0,0,0,0.08), -12px -12px 24px rgba(255,255,255,0.95); }
+        [data-theme="dark"] { --primary: #F87171; --primary-dark: #DC2626; --primary-light: #FCA5A5; --primary-bg: #450A0A; --secondary-bg: #312E81; --accent-bg: #064E3B; --warning-bg: #451A03; --danger-bg: #450A0A; --info-bg: #312E81; --bg: #18181B; --surface: #27272A; --text: #FAFAFA; --text-muted: #A1A1AA; --text-light: #71717A; --border: #3F3F46; --border-light: #27272A; --clay-shadow: 10px 10px 20px rgba(0,0,0,0.4), -10px -10px 20px rgba(50,50,50,0.5); --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.35), -6px -6px 12px rgba(45,45,45,0.45); --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.45), -15px -15px 30px rgba(55,55,55,0.55); --clay-hover: 12px 12px 24px rgba(0,0,0,0.5), -12px -12px 24px rgba(60,60,60,0.6); }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(145deg, #DC2626 0%, #991B1B 50%, #7F1D1D 100%); color: white; padding: 3rem 1.5rem; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .header h1 { font-size: clamp(1.75rem,5vw,2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .header p { font-size: 1.125rem; opacity: 0.9; }
+        .header-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: var(--radius-full); font-size: 0.875rem; backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); }
+        .back-hub, .theme-toggle { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border: none; border-radius: var(--radius-full); color: white; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all var(--transition); backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); min-height: 44px; text-decoration: none; }
+        .back-hub:hover, .theme-toggle:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .back-hub svg, .theme-toggle svg { width: 18px; height: 18px; }
+        .nav-container { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        [data-theme="dark"] .nav-container { background: rgba(39,39,42,0.95); }
+        .nav { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border: none; background: var(--surface); color: var(--text-muted); font-size: 0.875rem; font-weight: 500; cursor: pointer; border-radius: var(--radius); white-space: nowrap; transition: all var(--transition); min-height: 44px; box-shadow: var(--clay-shadow-sm); }
+        .nav-btn:hover { color: var(--text); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: var(--clay-shadow); }
+        .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: var(--clay-shadow); transition: all var(--transition); border: none; }
+        .card:hover { box-shadow: var(--clay-hover); transform: translateY(-2px); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+        .card-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .card-icon svg { width: 24px; height: 24px; }
+        .card-icon.primary { background: var(--primary-bg); color: var(--primary); }
+        .card-icon.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .card-icon.warning { background: var(--warning-bg); color: var(--warning); }
+        .card-icon.danger { background: var(--danger-bg); color: var(--danger); }
+        .card-icon.info { background: var(--info-bg); color: var(--info); }
+        .card h2 { font-size: 1.25rem; font-weight: 700; }
+        .card h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
+        .card h4 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .card p { color: var(--text-muted); margin-bottom: 0.75rem; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; margin: 1rem 0; }
+        .comparison-card { background: var(--bg); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--clay-shadow-sm); transition: all var(--transition); border: none; }
+        .comparison-card:hover { box-shadow: var(--clay-shadow); transform: translateY(-2px); }
+        .comparison-card h4 { font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--text-muted); }
+        .comparison-card li { padding: 0.25rem 0; }
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.5rem; }
+        .list { list-style: none; }
+        .list li { padding: 0.625rem 0; border-bottom: 1px solid var(--border-light); display: flex; align-items: flex-start; gap: 0.75rem; color: var(--text-muted); }
+        .list li:last-child { border-bottom: none; }
+        .list-bullet { width: 10px; height: 10px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .badge { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; box-shadow: var(--clay-shadow-sm); }
+        .badge.primary { background: var(--primary-bg); color: var(--primary); }
+        .badge.warning { background: var(--warning-bg); color: var(--warning); }
+        .badge.danger { background: var(--danger-bg); color: var(--danger); }
+        .alert-box { background: var(--danger-bg); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; border-left: 6px solid var(--danger); }
+        .alert-box.warning { background: var(--warning-bg); border-left-color: var(--warning); }
+        .alert-box.info { background: var(--primary-bg); border-left-color: var(--primary); }
+        .alert-box.success { background: var(--accent-bg); border-left-color: var(--accent); }
+        .alert-box h4 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .alert-box p { margin-bottom: 0; }
+        .scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 52px; height: 52px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--clay-shadow); opacity: 0; transform: translateY(20px); transition: all var(--transition); }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .scroll-top svg { width: 24px; height: 24px; }
+        .conclusion-box { background: linear-gradient(145deg,#DC2626 0%,#991B1B 100%); color: white; padding: 2.5rem; border-radius: var(--radius-lg); text-align: center; margin: 1.5rem 0; box-shadow: var(--clay-shadow-lg); }
+        .conclusion-box h2 { color: white; margin-bottom: 0.75rem; }
+        .conclusion-box p { color: rgba(255,255,255,0.95); font-size: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: var(--bg); font-weight: 600; color: var(--text); }
+        td { color: var(--text-muted); }
+        tr:hover td { background: var(--border-light); }
+        @media (max-width:768px) { .header { padding: 1.5rem 1rem; } .header h1 { font-size: 1.5rem; } .header-top { flex-direction: column; gap: 1rem; } .main { padding: 1rem; } .card { padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; } .comparison-grid { grid-template-columns: 1fr; } .nav-container { padding: 0.25rem; } .nav-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; } .scroll-top { bottom: 1rem; right: 1rem; width: 44px; height: 44px; } .two-column { grid-template-columns: 1fr; } }
+        @media print { .nav-container, .scroll-top, .theme-toggle, .back-hub { display: none; } .section { display: block !important; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>Souffrance Fœtale Aiguë</h1>
+                    <p>2024-2025</p>
+                    <span class="header-badge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>14/04/2026</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="index.html" class="back-hub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg><span>Hub</span></a>
+                    <button class="theme-toggle" onclick="toggleTheme()"><svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>Mode</span></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" data-section="intro"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>Introduction</button>
+            <button class="nav-btn" data-section="physiopath"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Physiopathologie</button>
+            <button class="nav-btn" data-section="etiologies"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Étiologies</button>
+            <button class="nav-btn" data-section="clinique"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Diagnostic Clinique</button>
+            <button class="nav-btn" data-section="monitorage"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Monitorage</button>
+            <button class="nav-btn" data-section="traitement"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Traitement</button>
+            <button class="nav-btn" data-section="neonatal"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>Prise en Charge Néonatale</button>
+            <button class="nav-btn" data-section="conclusion"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusion</button>
+        </div>
+    </nav>
+    <main class="main">
+        <section id="intro" class="section active">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div><h2>Introduction</h2></div>
+                <h3>Définition</h3>
+                <div class="alert-box danger">
+                    <h4>La SFA ou l'asphyxie périnatale</h4>
+                    <p>Représente la principale complication au cours du travail et de l'accouchement. Due à un trouble aigu de l'oxygénation fœtale (hypoxie).</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Menace la vie (30%)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Menace la santé</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Menace l'avenir fonctionnel</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Origine des handicaps psychomoteurs et retards intellectuels</li>
+                </ul>
+                <h3>Différence avec SFC</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>SFA:</strong> Hypoxie aiguë</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>SFC:</strong> Hypoxie progressive pendant la grossesse → RCIU</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Exception: diabète, IFM, prolongation → excès volume fœtal</li>
+                </ul>
+                <h3>Intérêt</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Plus grande pourvoyeur de lésions neurologiques et handicaps</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Coût social +++ (soins spécialisés, impact psycho-émotionnel, productivité)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span><strong>Possibilité de prévention ++++</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="physiopath" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h2>Mécanismes Physiopathologiques</h2></div>
+                <h3>Conditions Normales In Utero</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Poumon fœtal au repos</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Reins, tube digestif en semi-repos</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Apport en O2 et nutriments par circulation fœto-placentaire</li>
+                </ul>
+                <h3>Facteurs de Diffusion d'O2</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Surface d'échange placentaire</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Affinité de l'Hb fœtale pour l'O2</li>
+                </ul>
+                <h3>Effet des Contractions Utérines</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>CU 10-20s → interruption circulation fœto-maternelle bien tolérée</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Entre 2 CU → relâchement avec reprise circulation et constitution réserves O2</li>
+                </ul>
+                <h3>Chaîne de l'Hypoxie</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>Débit Utéro-Placentaire</h4><ul><li>Causes pré-placentaires</li><li>Utérus: CU</li></ul></div>
+                    <div class="comparison-card"><h4>Flux Ombilical</h4><ul><li>Causes funiculaires</li><li>Compression cordon</li></ul></div>
+                    <div class="comparison-card"><h4>Fœtus</h4><ul><li>Causes fœtales</li><li>Bassin</li></ul></div>
+                </div>
+                <h3>Facteurs Modifiant le Débit Utéro-Placentaire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Contraction utérine</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Variations tensionnelles (hypotension, choc, décubitus dorsal = effet Poseiro)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Surmenage maternel (exercice physique)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Fièvre maternelle → SFA</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Hypoxie maternelle</li>
+                </ul>
+                <h3>Adaptation Métabolique à l'Hypoxie</h3>
+                <div class="alert-box warning">
+                    <h4>Voie anaérobie</h4>
+                    <p>Glucose → Acide lactique + 2 ATP (voie rapide mais faible rendement)</p>
+                    <p>Production d'ac lactique → ↓ PH < 7.20 → acidose métabolique</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Consommation excessive réserves glucose → hypoglycémie NN</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Mobilisation glycogène (foie, myocarde, rein)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>↑ Tx d'Hb fœtale</li>
+                </ul>
+                <h3>Adaptation Cardio-Circulatoire</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Bradycardie fœtale adaptative +++ (mécanisme réflexe vagal)</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Redistribution débit sanguin vers organes nobles: cerveau, cœur, surrénales</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>↑ Résistances périphériques: ↓ débit rénal, pulmonaire, intestinal</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>→ Emission de méconium (signe clinique de SFA)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="etiologies" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h2>Étiologies</h2></div>
+                <h3>1. Anomalies de la Contraction Utérine</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Hypercinésie (fréquence ou intensité)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Hypertonie utérine</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Travail prolongé</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Dystocie dynamique</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Traumatisme obstétrical</li>
+                </ul>
+                <h3>2. Causes Annexielles - Anomalies Funiculaires</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Procidence du cordon</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Pro cubitus (PDE intacte)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Nœuds, bretelles</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Circulares, latérocidence</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Artère ombilicale unique</li>
+                </ul>
+                <h3>3. Causes Maternelles (Pré-Placentaires)</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Insuffisance quantitative en oxygène: Hémorragie aiguë, HRP, PP hémorragique</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Insuffisance qualitative: Insuffisance respiratoire aiguë (bronchite, asthme), Cardiopathie décompensée</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Anémie chronique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Effet Poseiro (décubitus dorsal)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Insuffisance rénale aiguë</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Hémorragie iatrogène (antihypertenseurs, péridurale)</li>
+                </ul>
+                <h3>4. Causes Fœtales</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>GROSSES À RISQUE (GAR): Diabète, Pré-éclampsie, Hypotrophie (RCIU), Macrosomie, Prématurés, Post-matures</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Chorio-amniotite</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Dépassement de terme</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>IFM (anémie)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Malformations fœtales</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>RMP (infection, procidence)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Anémie hémolytique</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></li>Syndrome transfuseur-transfusé</li>
+                </ul>
+                <h3>Situations à Risque à Déconseiller</h3>
+                <div class="alert-box danger">
+                    <h4>Formellement déconseillés</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Utilisation moyens traditionnels d'activation du travail (cannelle, dattes = ocytocique-like, bain maure, fumigation)</li>
+                        <li>Tentative d'accouchement à domicile</li>
+                        <li>Admission en phase active de travail (phase de latence non documentée)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="clinique" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h2>Diagnostic Clinique</h2></div>
+                <h3>A. Interrogatoire - Identification des Situations à Risque</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>ATCD maternels: HTA, diabète, ATCD obstétricaux, accouchements dystociques</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Grossesse actuelle: GAR, anomalies présentation, GG, bassin rétrécis</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>RCIU avec oligoamnios, Macrosomie, obésité IMC > 30</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Dépassement de terme, RPM ± chorio-amniotite</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Toute tentative d'accouchement à domicile et admission en phase active = risque</li>
+                </ul>
+                <h3>B. Examen Clinique</h3>
+                <h4>1. Modification des BCF (Stéthoscope Pinard)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Tonalité: BCF nets, bien frappés en dehors des CU</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Rythmicité: 120-160/min normal</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Anomalies: Décélérations, irrégularités, tachycardies, bradycardies</li>
+                </ul>
+                <h4>2. Aspect du Liquide Amniotique</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>LA normalement clair</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Teinté: brunâtre, fluide ou vert clair</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Méconial: épais, chargé de particules</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Méconium en dehors du siège = signe d'alarme (SFA)</li>
+                </ul>
+                <h3>Limites de l'Examen Clinique</h3>
+                <div class="alert-box warning">
+                    <h4>Surveillance discontinue et subjective</h4>
+                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; color: var(--text-muted);">
+                        <li>Difficile au moment des CU (moment privilégié des décélérations)</li>
+                        <li>Gênée par l'épaisseur de la paroi</li>
+                        <li>LA teinté n'est vu que dans 1/3 des acidoses fœtales</li>
+                    </ul>
+                </div>
+                <p>→ Nécessité des examens complémentaires</p>
+            </div>
+        </section>
+
+        <section id="monitorage" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h2>Monitorage - Cardio-Toco-Graphie</h2></div>
+                <h3>A. Étude des Contractions Utérines (Tocographie)</h3>
+                <table>
+                    <thead>
+                        <tr><th>Paramètre</th><th>Normal</th><th>Anormal</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Tonus de base</td><td>10-20 mmHg</td><td>> 20 mmHg = Hypertonie</td></tr>
+                        <tr><td>Intensité</td><td>35-48 mmHg</td><td>> 80 mmHg = Hypercinésie</td></tr>
+                        <tr><td>Durée</td><td>60-120 sec</td><td>< 40 sec en phase active</td></tr>
+                        <tr><td>Fréquence</td><td>3-5 /10 min</td><td>> 5/10 min = Tachycinésie</td></tr>
+                    </tbody>
+                </table>
+                <h3>B. Étude du RCF</h3>
+                <h4>Rythme de Base</h4>
+                <table>
+                    <thead>
+                        <tr><th>Type</th><th>Valeur</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Normal</td><td>120-160 bpm</td></tr>
+                        <tr><td>Tachycardie légère</td><td>150-160 bpm</td></tr>
+                        <tr><td>Tachycardie modérée</td><td>160-180 bpm</td></tr>
+                        <tr><td>Tachycardie sévère</td><td>> 180 bpm</td></tr>
+                        <tr><td>Bradycardie modérée</td><td>100-120 bpm</td></tr>
+                        <tr><td>Bradycardie sévère</td><td>< 100 bpm</td></tr>
+                    </tbody>
+                </table>
+                <h4>Variabilité (Oscillations)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Amplitude normale: 5-25 bpm</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Fréquence: 3-4 cycles/min</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Variabilité minime: 3-5 bpm (rythme micro-oscillant)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Variabilité invisible: 0-2 bpm (tracé plat)</li>
+                </ul>
+                <h4>Accélérations</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Augmentation > 15 bpm pendant 15-60 sec</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>2 accélérations minimum en 20 min = signe de bien-être</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Aaréactivité = signe de SFA</li>
+                </ul>
+                <h4>Ralentissements</h4>
+                <div class="two-column">
+                    <div>
+                        <h4>Précoces (DIP1)</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Début = début CU, Nadir = acmé CU</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Réflexes (compression céphalique)</li>
+                            <li><span class="list-bullet" style="background: var(--primary);"></span>Non hypoxique si isolés</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Si durables, amples, répétitifs → SFA</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Tardifs (DIP2)</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Début après début CU (lag time ≥ 30 sec)</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Nadir décalé de 20-60 sec</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Se prolonge après fin CU</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Péjoratifs = SFA</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                <h3>Tracé Normal = BEF</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Rythme 120-160 bpm</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Oscillations 5-25 bpm</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Accélérations présentes</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Sans ralentissement</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Activité utérine normale</li>
+                </ul>
+                <h3>C. pH au Scalpe</h3>
+                <table>
+                    <thead>
+                        <tr><th>pH</th><th>Interprétation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>> 7,25</td><td>Normal → renouveler 30 min</td></tr>
+                        <tr><td>7,20-7,25</td><td>Pré-acidose → extraction 30 min</td></tr>
+                        <tr><td>< 7,20</td><td>Acidose → extraction urgente</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="traitement" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h2>Traitement</h2></div>
+                <h3>A. Traitement Préventif</h3>
+                <h4>1. Avant le travail (CPN)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Détecter grossesses à risques</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Dépister indications césariennes prophylactiques (bassins chirurgicaux, SFC)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Surveillance rapprochée GAR: TG, DG, DT, ISRH</li>
+                </ul>
+                <h4>2. Pendant le travail</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Surveillance effective du partogramme</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Monitorage systématique du travail des GAR</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Position DLG</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Lutte contre anxiété et douleur: préparation psychologique, analgésie péridurale/AG</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Correction anomalies CU: synthocinon / B-mimétiques</li>
+                </ul>
+                <h3>B. SFA Déclarée - Conduite à Tenir</h3>
+                <div class="alert-box danger">
+                    <h4>URGENCE OBSTÉTRICALE +++</h4>
+                    <p>Objectif: Extraction urgente par la voie la plus rapide avant que l'hypoxie ne provoque des lésions irréversibles</p>
+                </div>
+                <h4>1. Réanimation In Utero</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Arrêt perfusion d'ocytocine (arrêt CU)</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Oxygénothérapie maternelle: 6L/min</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Position DLG</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>SG hyper 10%</li>
+                </ul>
+                <h4>2. Attitude Obstétricale</h4>
+                <div class="two-column">
+                    <div>
+                        <h4>Césarienne</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>SFA modérée en début de travail</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Primipare avec présentation mobile</li>
+                            <li><span class="list-bullet" style="background: var(--warning);"></span>Sous rachianesthésie ou AG</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Extraction Instrumentale (VB)</h4>
+                        <ul class="list">
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>SFA modéré à sévère</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Multipare en fin de travail</li>
+                            <li><span class="list-bullet" style="background: var(--danger);"></span>Présentation céphalique fixée/engagée</li>
+                            <li><span class="list-bullet" style="background: var(--secondary);"></span>Conditions obstétricales favorables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="neonatal" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div><h2>Prise en Charge Néonatale</h2></div>
+                <h3>Évaluation du Degré de Souffrance</h3>
+                <h4>1. Score d'Apgar</h4>
+                <table>
+                    <thead>
+                        <tr><th>Score</th><th>Interprétation</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0-3</td><td>Mort apparente</td></tr>
+                        <tr><td>4-6</td><td>Score bas</td></tr>
+                        <tr><td>7-10</td><td>Normal</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>SFA définie par Apgar < 7 à la 5ème minute</strong></p>
+                <h4>2. Signes Neurologiques (Encéphalopathie Hypoxique)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Détresse respiratoire</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Hypotonie, hyporéflexie</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Troubles de conscience</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Signes de décérébration</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>→ Infirmité motrice d'origine cérébrale</li>
+                </ul>
+                <h4>3. Signes de Défaillance Multi-Viscerale</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>IRA avec oligurie</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>SDRA (plus chez prématuré)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Cardiomyopathie post-anoxique</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Insuffisance hépatocellulaire, troubles coagulation</li>
+                </ul>
+                <h3>Réanimation Néonatale</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Hypothermie: séchage, ambiance chaude</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Hypoxie, acidose: aspiration, oxygénation, ventilation</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Maintenir état hémodynamique</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Correction troubles hydro-électrolytiques: hypoglycémie, hypocalcémie</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Surveillance en milieu spécialisé</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="conclusion" class="section">
+            <div class="card">
+                <div class="card-header"><div class="card-icon info"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h2>Conclusion</h2></div>
+                <div class="conclusion-box">
+                    <h2>Points Essentiels</h2>
+                    <p>La SFA est une urgence obstétricale encore fréquente. Les moyens modernes de surveillance du travail en diminuent la fréquence.</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Urgence obstétricale: menace vie (30%), santé, avenir fonctionnel</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Cause principale des handicaps psychomoteurs</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Prévention possible: CPN, surveillance travail (monitorage, partogramme)</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Dépistage précoce: identifier situations à risque</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Prise en charge rapide et multidisciplinaire</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <button class="scroll-top" onclick="scrollToTop()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg></button>
+    <script>document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})})});function toggleTheme(){const html=document.documentElement;const isDark=html.getAttribute('data-theme')==='dark';html.setAttribute('data-theme',isDark?'light':'dark');const sunIcon=document.querySelector('.sun-icon');const moonIcon=document.querySelector('.moon-icon');if(isDark){sunIcon.style.display='block';moonIcon.style.display='none'}else{sunIcon.style.display='none';moonIcon.style.display='block'}}function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}window.addEventListener('scroll',()=>{const scrollTop=document.querySelector('.scroll-top');if(window.scrollY>300){scrollTop.classList.add('visible')}else{scrollTop.classList.remove('visible')}});if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');document.querySelector('.sun-icon').style.display='none';document.querySelector('.moon-icon').style.display='block'}</script>
+</body>
+</html>

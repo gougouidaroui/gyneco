@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Suites de Couches - Cours d'Obstétrique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0891B2;
+            --primary-dark: #0E7490;
+            --primary-light: #22D3EE;
+            --primary-bg: #CFFAFE;
+            --secondary: #8B5CF6;
+            --secondary-bg: #EDE9FE;
+            --accent: #059669;
+            --accent-bg: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-bg: #FEF3C7;
+            --danger: #DC2626;
+            --danger-bg: #FEE2E2;
+            --info: #6366F1;
+            --info-bg: #E0E7FF;
+            --bg: #F5F5F4;
+            --surface: #FFFFFF;
+            --text: #1C1917;
+            --text-muted: #78716C;
+            --text-light: #A8A29E;
+            --border: #E7E5E4;
+            --border-light: #F5F5F4;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-lg: 28px;
+            --radius-full: 9999px;
+            --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --clay-shadow: 10px 10px 20px rgba(0,0,0,0.07), -10px -10px 20px rgba(255,255,255,0.95);
+            --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.05), -6px -6px 12px rgba(255,255,255,0.8);
+            --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.08), -15px -15px 30px rgba(255,255,255,0.95);
+            --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.05), inset -6px -6px 12px rgba(255,255,255,0.8);
+            --clay-hover: 12px 12px 24px rgba(0,0,0,0.08), -12px -12px 24px rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] {
+            --primary: #22D3EE;
+            --primary-dark: #0891B2;
+            --primary-light: #67E8F9;
+            --primary-bg: #164E63;
+            --secondary-bg: #312E81;
+            --accent-bg: #064E3B;
+            --warning-bg: #451A03;
+            --danger-bg: #450A0A;
+            --info-bg: #312E81;
+            --bg: #18181B;
+            --surface: #27272A;
+            --text: #FAFAFA;
+            --text-muted: #A1A1AA;
+            --text-light: #71717A;
+            --border: #3F3F46;
+            --border-light: #27272A;
+            --clay-shadow: 10px 10px 20px rgba(0,0,0,0.4), -10px -10px 20px rgba(50,50,50,0.5);
+            --clay-shadow-sm: 6px 6px 12px rgba(0,0,0,0.35), -6px -6px 12px rgba(45,45,45,0.45);
+            --clay-shadow-lg: 15px 15px 30px rgba(0,0,0,0.45), -15px -15px 30px rgba(55,55,55,0.55);
+            --clay-inset: inset 6px 6px 12px rgba(0,0,0,0.35), inset -6px -6px 12px rgba(45,45,45,0.35);
+            --clay-hover: 12px 12px 24px rgba(0,0,0,0.5), -12px -12px 24px rgba(60,60,60,0.6);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .header { background: linear-gradient(145deg, #0891B2 0%, #0E7490 50%, #164E63 100%); color: white; padding: 3rem 1.5rem; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/svg%3E"); opacity: 0.5; }
+        .header-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .header h1 { font-size: clamp(1.75rem,5vw,2.5rem); font-weight: 800; margin-bottom: 0.5rem; }
+        .header p { font-size: 1.125rem; opacity: 0.9; }
+        .header-badge { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: var(--radius-full); font-size: 0.875rem; backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); }
+        .back-hub, .theme-toggle { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border: none; border-radius: var(--radius-full); color: white; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all var(--transition); backdrop-filter: blur(8px); box-shadow: var(--clay-shadow-sm); min-height: 44px; text-decoration: none; }
+        .back-hub:hover, .theme-toggle:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .back-hub svg, .theme-toggle svg { width: 18px; height: 18px; }
+        .nav-container { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        [data-theme="dark"] .nav-container { background: rgba(39,39,42,0.95); }
+        .nav { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem; overflow-x: auto; scrollbar-width: none; }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1rem; border: none; background: var(--surface); color: var(--text-muted); font-size: 0.875rem; font-weight: 500; cursor: pointer; border-radius: var(--radius); white-space: nowrap; transition: all var(--transition); min-height: 44px; box-shadow: var(--clay-shadow-sm); }
+        .nav-btn:hover { color: var(--text); transform: translateY(-1px); box-shadow: var(--clay-shadow); }
+        .nav-btn.active { background: var(--primary); color: white; box-shadow: var(--clay-shadow); }
+        .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.75rem; margin-bottom: 1.5rem; box-shadow: var(--clay-shadow); transition: all var(--transition); border: none; }
+        .card:hover { box-shadow: var(--clay-hover); transform: translateY(-2px); }
+        .card-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .card-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .card-icon svg { width: 24px; height: 24px; }
+        .card-icon.primary { background: var(--primary-bg); color: var(--primary); }
+        .card-icon.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .card-icon.accent { background: var(--accent-bg); color: var(--accent); }
+        .card-icon.warning { background: var(--warning-bg); color: var(--warning); }
+        .card-icon.danger { background: var(--danger-bg); color: var(--danger); }
+        .card-icon.info { background: var(--info-bg); color: var(--info); }
+        .card h2 { font-size: 1.25rem; font-weight: 700; }
+        .card h3 { font-size: 1.125rem; font-weight: 600; margin: 1.5rem 0 0.75rem; }
+        .card h4 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .card p { color: var(--text-muted); margin-bottom: 0.75rem; }
+        .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; margin: 1rem 0; }
+        .comparison-card { background: var(--bg); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--clay-shadow-sm); transition: all var(--transition); border: none; }
+        .comparison-card:hover { box-shadow: var(--clay-shadow); transform: translateY(-2px); }
+        .comparison-card h4 { font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .comparison-card ul { list-style: none; font-size: 0.85rem; color: var(--text-muted); }
+        .comparison-card li { padding: 0.25rem 0; }
+        .list { list-style: none; }
+        .list li { padding: 0.625rem 0; border-bottom: 1px solid var(--border-light); display: flex; align-items: flex-start; gap: 0.75rem; color: var(--text-muted); }
+        .list li:last-child { border-bottom: none; }
+        .list-bullet { width: 10px; height: 10px; border-radius: 50%; margin-top: 0.4rem; flex-shrink: 0; box-shadow: var(--clay-shadow-sm); }
+        .badge { display: inline-flex; align-items: center; padding: 0.35rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; box-shadow: var(--clay-shadow-sm); }
+        .badge.primary { background: var(--primary-bg); color: var(--primary); }
+        .badge.secondary { background: var(--secondary-bg); color: var(--secondary); }
+        .badge.accent { background: var(--accent-bg); color: var(--accent); }
+        .badge.danger { background: var(--danger-bg); color: var(--danger); }
+        .badge.warning { background: var(--warning-bg); color: var(--warning); }
+        .technique-card { background: var(--surface); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem; box-shadow: var(--clay-shadow); border-left: 6px solid var(--primary); transition: all var(--transition); }
+        .technique-card:hover { transform: translateY(-2px); box-shadow: var(--clay-shadow-lg); }
+        .technique-card.secondary { border-left-color: var(--secondary); }
+        .technique-card.danger { border-left-color: var(--danger); }
+        .technique-card.accent { border-left-color: var(--accent); }
+        .technique-card.warning { border-left-color: var(--warning); }
+        .technique-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .technique-icon { width: 48px; height: 48px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; box-shadow: var(--clay-shadow-sm); }
+        .alert-box { background: var(--danger-bg); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; border-left: 6px solid var(--danger); }
+        .alert-box.warning { background: var(--warning-bg); border-left-color: var(--warning); }
+        .alert-box.info { background: var(--primary-bg); border-left-color: var(--primary); }
+        .alert-box.success { background: var(--accent-bg); border-left-color: var(--accent); }
+        .alert-box h4 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .alert-box p { margin-bottom: 0; }
+        .table-container { overflow-x: auto; margin: 1rem 0; }
+        table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); box-shadow: var(--clay-shadow-sm); }
+        th, td { padding: 0.875rem 1rem; text-align: left; border-bottom: 1px solid var(--border-light); }
+        th { background: var(--bg); font-weight: 600; color: var(--text); font-size: 0.875rem; }
+        td { font-size: 0.9rem; color: var(--text-muted); }
+        tbody tr:hover { background: var(--border-light); }
+        tbody tr:last-child td { border-bottom: none; }
+        .scroll-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 52px; height: 52px; background: var(--primary); color: white; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: var(--clay-shadow); opacity: 0; transform: translateY(20px); transition: all var(--transition); }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .scroll-top svg { width: 24px; height: 24px; }
+        .conclusion-box { background: linear-gradient(145deg,#0891B2 0%,#0E7490 100%); color: white; padding: 2.5rem; border-radius: var(--radius-lg); text-align: center; margin: 1.5rem 0; box-shadow: var(--clay-shadow-lg); }
+        .conclusion-box h2 { color: white; margin-bottom: 0.75rem; }
+        .conclusion-box p { color: rgba(255,255,255,0.95); font-size: 1rem; }
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.5rem; }
+        .pros { border-left: 4px solid var(--accent); padding-left: 1rem; }
+        .cons { border-left: 4px solid var(--danger); padding-left: 1rem; }
+        @media (max-width:768px) { .header { padding: 1.5rem 1rem; } .header h1 { font-size: 1.5rem; } .header-top { flex-direction: column; gap: 1rem; } .main { padding: 1rem; } .card { padding: 1.25rem; border-radius: var(--radius); margin-bottom: 1rem; } .comparison-grid { grid-template-columns: 1fr; } .nav-container { padding: 0.25rem; } .nav-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; } .scroll-top { bottom: 1rem; right: 1rem; width: 44px; height: 44px; } }
+        @media print { .nav-container, .scroll-top, .theme-toggle, .back-hub { display: none; } .section { display: block !important; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-top">
+                <div>
+                    <h1>Les Suites de Couches</h1>
+                    <p>Périodes normales et pathologiques</p>
+                    <span class="header-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        2024-2025
+                    </span>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="index.html" class="back-hub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <span>Hub</span>
+                    </a>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                        <svg class="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span>Mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav">
+            <button class="nav-btn active" data-section="overview">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                Vue d'ensemble
+            </button>
+            <button class="nav-btn" data-section="physiologie">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                Physiologie
+            </button>
+            <button class="nav-btn" data-section="lactation">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                Lactation
+            </button>
+            <button class="nav-btn" data-section="surveillance">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                Surveillance
+            </button>
+            <button class="nav-btn" data-section="infections">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                Infections
+            </button>
+            <button class="nav-btn" data-section="thrombo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Thrombo-emboliques
+            </button>
+            <button class="nav-btn" data-section="mammaires">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                Mammaires
+            </button>
+            <button class="nav-btn" data-section="psychiatriques">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Psychiatriques
+            </button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <section id="overview" class="section active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon info">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+                    </div>
+                    <h2>Vue d'ensemble</h2>
+                </div>
+                <p>La période des suites de couches correspond aux 6 semaines suivant l'accouchement. Durant cette période, les transformations physiologiques de l'organisme maternel disparaissent permettant à la mère de retrouver son état normal. La lactation s'installe et des complications peuvent survenir.</p>
+                
+                <h3>Périodes des Suites de Couches</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Immédiate</h4>
+                        <ul><li>Accouchement → 2 heures</li><li>Surveillance en salle de naissance</li></ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Court terme</h4>
+                        <ul><li>Durée d'hospitalisation : 4 à 7 jours</li><li>Surveillance quotidienne</li></ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Tardive</h4>
+                        <ul><li>Jusqu'au retour de couches</li><li>Environ 6 semaines</li></ul>
+                    </div>
+                </div>
+
+                <h3>Complications Possibles</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Infectieuses / Mammaires</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Thrombo-emboliques</li>
+                    <li><span class="list-bullet" style="background: var(--secondary);"></span>Troubles psychiatriques</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="physiologie" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h2>Physiologie des Suites de Couches</h2>
+                </div>
+
+                <h3>A. Involution de l'Utérus</h3>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Jour</th><th>Position du fond utérin</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>J1</strong></td><td>L'ombilic = globe de sécurité de PINARD</td></tr>
+                            <tr><td><strong>J7</strong></td><td>Mi-chemin entre symphyse pubienne et ombilic</td></tr>
+                            <tr><td><strong>J12</strong></td><td>Rétro-pubien</td></tr>
+                            <tr><td><strong>2 mois</strong></td><td>Utérus retrouve sa taille normale</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Segment Inférieur (Isthme)</h3>
+                <p>Disparaît en 2 jours.</p>
+
+                <h3>Endomètre</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Phase de régression (J0-J5) :</strong> La caduque régresse, la cavité utérine se recouvre de fibrine</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Phase de cicatrisation (J6-J25) :</strong> Reconstruction de l'épithélium endométrial - indépendante de la stimulation hormonale</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Phase de prolifération (J25-J45) :</strong> L'endomètre prolifère</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Retour de couches (>J45) :</strong> 6-8 semaines si pas d'allaitement, jusqu'à 4 mois si allaitement</li>
+                </ul>
+
+                <h3>B. Col Utérin</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card"><h4>J1</h4><ul><li>Flasque, béant</li></ul></div>
+                    <div class="comparison-card"><h4>J12</h4><ul><li>Ferme, orifice interne fermé</li></ul></div>
+                    <div class="comparison-card"><h4>J20</h4><ul><li>Cylindrique, col LFP</li></ul></div>
+                </div>
+                <p style="margin-top: 1rem;"><strong>Ectropion :</strong> fréquent, dure de 6 mois à 1 an.</p>
+
+                <h3>C. Fonctions Organiques</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Élimination de la surcharge hydrique</strong></li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Coagulation :</strong> ↑ plaquettes, ↑ facteurs I, III, VIII, X → terrain thromboembolique (2 semaines)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Atonie intestinale persistante → constipation</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Normalisation du bilan glucido-lipidique en 3 mois</li>
+                </ul>
+
+                <h3>D. Aspect Hormonal</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Œstrogènes (E2)</h4>
+                        <ul><li>S'effondrent, puis ↑ à J25 (allaitement -) ou J45 (allaitement +)</li></ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Progestérone</h4>
+                        <ul><li>↓ pendant 10 premiers jours, réapparaît après J40</li></ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>PRL</h4>
+                        <ul><li>↑↑ si femme allaite (succion), ↓ après J15</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lactation" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                    </div>
+                    <h2>La Lactation</h2>
+                </div>
+
+                <h3>A. Anatomie du Sein</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Tissu glandulaire :</strong> Lactocytes en alvéoles, unité sécrétoire sous influence hormonale (PG, OE, PRL)</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Tissu myoépithélial :</strong> Tissu contractile dont la contraction est déclenchée par l'ocytocine sous l'influence de la succion</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Tissu interstitiel adipo-conjonctif :</strong> Rôle de volume, protection, riche en éléments anti-infectieux</li>
+                </ul>
+
+                <h3>B. Initiation de la Lactation</h3>
+                <div class="technique-card">
+                    <div class="technique-header">
+                        <div class="technique-icon accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <div><h3 style="margin: 0;">Lactogenèse et Déclenchement (J3-J5)</h3></div>
+                    </div>
+                    <ul class="list">
+                        <li><span class="list-bullet" style="background: var(--accent);"></span>↓ des œstrogènes et progestérone → ↑ PRL → déclenchement de la sécrétion du lait</li>
+                        <li><span class="list-bullet" style="background: var(--accent);"></span>Stimulation du mamelon → arc réflexe neuro-endocrinien → ocytocine + vidange mammaire</li>
+                    </ul>
+                </div>
+
+                <div class="alert-box warning">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Montée Laitière (J3)</h4>
+                    <p>Désagréable pour la mère : céphalées, malaise, soif, température à 38°C. Seins tendus, douloureux, inflammatoires.</p>
+                </div>
+
+                <h3>Composition du Lait</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Eau :</strong> 85%</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Lipides :</strong> 50%</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Protéines :</strong> caséine, enzymes, Ig</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Glucides :</strong> lactose</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Électrolytes :</strong> Na, Mg, Ca</li>
+                </ul>
+
+                <h3>C. Entretien de la Lactation</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Régulation endocrine :</strong> dépend de la succion du mamelon</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span>Tétée → 2 réflexes neuro-endocriniens : PRL (sécrétion) + ocytocine (excrétion)</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Régulation autocrine :</strong> alternance entre remplissage et vidange des acini</li>
+                </ul>
+
+                <h3>D. Inhibition de la Lactation</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Bromocriptine (Parlodel) :</strong> 1 cp mat & soir x 14j</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Cabergoline (Dostinex) :</strong> 1 mg en 1 prise</li>
+                </ul>
+                <p><strong>Indications :</strong> Perte fœtale, contre-indication maternelle à l'allaitement.</p>
+            </div>
+        </section>
+
+        <section id="surveillance" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <h2>Surveillance des Suites de Couches</h2>
+                </div>
+
+                <h3>A. Salle de Naissance (2 premières heures)</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Constantes : TA, pouls, T° &lt; 38°C</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>État de conscience</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Globe utérin de sécurité +++</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Absence d'hémorragie</li>
+                </ul>
+
+                <h3>B. 24-48 heures</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Constantes :</strong> T°, TA, conjonctives</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Seins :</strong> colostrum, montée laiteuse à J3</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Utérus :</strong> globe de sécurité +++, tranchées utérines</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Lochies :</strong> sanglantes → séro-sanglantes → séreuses, odeur fade non fétide</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Épisiotomie :</strong> inflammation, infection, lâchage, hématome</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Mollets :</strong> signe de Homans</li>
+                </ul>
+
+                <h3>C. 6 Semaines</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Examen clinique :</strong> général, périnée (cicatrisation, tonicité, rééducation), spéculum (col → ectropion)</li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span><strong>Contraception :</strong> micro-progestatifs ou DIU si allaitement, minipilule si pas allaitement</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="infections" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon danger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                    </div>
+                    <h2>Complications Infectieuses</h2>
+                </div>
+
+                <div class="alert-box danger">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg> Infections Puerpérales</h4>
+                    <p>2ème cause de mortalité maternelle. Souvent poly-microbiennes (Staphylocoque, BGN, Anaérobies).</p>
+                </div>
+
+                <h3>Endométrite du Post-partum</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Clinique</h4>
+                        <ul><li>Début : J3 - J8</li><li>Fièvre 38° - 38,5°</li><li>Lochies fétides</li><li>TV : utérus mal involué, mou, sensible, col ouvert</li></ul>
+                    </div>
+                    <div class="comparison-card">
+                        <h4>Évolution</h4>
+                        <ul><li>Pelvipéritonite</li><li>Abcès pelvien</li><li>Péritonite</li></ul>
+                    </div>
+                </div>
+
+                <h3>Prise en Charge</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Hospitalisation</strong></li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Antibiothérapie :</strong> Amoxicilline + acide clavulanique IV 4g/j → VO x 15 jours</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Réhydratation, utérotoniques</li>
+                </ul>
+
+                <h3>Autres Infections</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Pelvipéritonite :</strong> fin 1ère semaine, fièvre 39-40°, défense hypogastrique</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Thrombophlébite septique :</strong> fièvre 39-40° oscillante, cordon douloureux latéro-utérin</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Septicémie :</strong> fièvre 40-41°, état de choc, nécessite réanimation</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="thrombo" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon warning">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                    </div>
+                    <h2>Complications Thromboemboliques</h2>
+                </div>
+
+                <h3>Facteurs de Risque</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Age > 35 ans, obésité</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>ATCD thromboemboliques</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Césarienne, alitement, infection</li>
+                </ul>
+
+                <h3>Phlébite des Membres Inférieurs</h3>
+                <div class="technique-card danger">
+                    <div class="technique-header">
+                        <div class="technique-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+                        <div><h3 style="margin: 0;">Clinique</h3></div>
+                    </div>
+                    <ul class="list">
+                        <li><span class="list-bullet" style="background: var(--danger);"></span>Fin de la 1ère semaine</li>
+                        <li><span class="list-bullet" style="background: var(--danger);"></span>T° 38° - 38,5°, tachycardie</li>
+                        <li><span class="list-bullet" style="background: var(--danger);"></span>Douleur, œdème, rougeur, chaleur du mollet</li>
+                        <li><span class="list-bullet" style="background: var(--danger);"></span>Signe de Homans +++</li>
+                        <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Risque :</strong> embolie pulmonaire</li>
+                    </ul>
+                </div>
+
+                <h3>Conduite à Tenir</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span><strong>Écho-doppler :</strong> confirme le diagnostic</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Héparinothérapie hypocoagulante</strong></li>
+                    <li><span class="list-bullet" style="background: var(--accent);"></span>Relais par AVK pendant 6 mois</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="mammaires" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                    </div>
+                    <h2>Complications Mammaires</h2>
+                </div>
+
+                <h3>Crevasses</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span><strong>Facteurs :</strong> mauvaise hygiène, macération, mauvaise succion, anomalie du mamelon</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Lésions :</strong> gerçures, fissures radiées, érosions</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Douleur :</strong> vive et contemporaine de la tétée</li>
+                </ul>
+
+                <h3>Engorgement</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Rétention de lait (15% des allaitantes)</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Seins durs, douloureux, tendus + fièvre</li>
+                </ul>
+
+                <h3>Lymphangite (5%)</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>J5-J10 du post-partum</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Fièvre brutale à 40°C, frissons</li>
+                    <li><span class="list-bullet" style="background: var(--primary);"></span>Placard rouge cutané avec traînées vers aisselle</li>
+                </ul>
+                <p>L'allaitement peut être poursuivi (lait non purulent). Évolution favorable en 24-48h.</p>
+
+                <h3>Mastite</h3>
+                <div class="technique-card danger">
+                    <div class="technique-header">
+                        <div class="technique-icon danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+                        <div><h3 style="margin: 0;">Facteurs Favorisants</h3></div>
+                    </div>
+                    <ul class="list">
+                        <li><span class="list-bullet" style="background: var(--danger);"></span>Manque d'hygiène, crevasses, engorgement</li>
+                        <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Germe :</strong> staphylocoque</li>
+                    </ul>
+                </div>
+
+                <h4>Phase Pré-suppurative</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Fièvre à 38°C, sein tendu, douloureux</li>
+                    <li><span class="list-bullet" style="background: var(--warning);"></span>Signe de Budin : lait mêlé de pus</li>
+                </ul>
+
+                <h4>Phase Suppurative (Abcès)</h4>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Douleur lancinante, pulsatile, insomnie</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>T° 40°C, peau rouge, luisante, fluctuation</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span><strong>Traitement :</strong> drainage chirurgical + antibiothérapie + arrêt allaitement</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="psychiatriques" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </div>
+                    <h2>Troubles Psychiatriques</h2>
+                </div>
+
+                <h3>Baby Blues</h3>
+                <div class="technique-card warning">
+                    <ul class="list">
+                        <li><span class="list-bullet" style="background: var(--warning);"></span>J3-J5 après la naissance</li>
+                        <li><span class="list-bullet" style="background: var(--warning);"></span>Épisode mineur transitoire</li>
+                        <li><span class="list-bullet" style="background: var(--warning);"></span>Sentiment d'incapacité à être mère, crises de larme, irritabilité</li>
+                    </ul>
+                </div>
+                <p><strong>Traitement :</strong> soutien de l'entourage, encadrement équipe soignante (anxiolytiques inutiles)</p>
+
+                <h3>Dépressions du Post-partum</h3>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>1 à 3 mois après l'accouchement</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Asthénie, trouble du sommeil, sentiment d'incapacité</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Parfois sévère (conviction que l'enfant va mourir)</li>
+                </ul>
+                <p><strong>CAT :</strong> ambulatoire, psychothérapie de soutien, antidépresseurs</p>
+
+                <h3>Psychose Puerpérale</h3>
+                <div class="alert-box danger">
+                    <h4><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg> Grave</h4>
+                    <p>Peut conduire au suicide et/ou infanticide. Nécessite hospitalisation d'urgence en milieu spécialisé.</p>
+                </div>
+                <ul class="list">
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>J5-J25 du post-partum</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Bouffées d'angoisse confusionnelles et délirantes</li>
+                    <li><span class="list-bullet" style="background: var(--danger);"></span>Alternance phases dépressives et d'excitation</li>
+                </ul>
+                <p><strong>PEC :</strong> multidisciplinaire, séparation mère-enfant, neuroleptiques, contre-indication allaitement</p>
+            </div>
+        </section>
+    </main>
+
+    <button class="scroll-top" onclick="scrollToTop()">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.section).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.querySelector('.sun-icon').style.display = isDark ? 'block' : 'none';
+            document.querySelector('.moon-icon').style.display = isDark ? 'none' : 'block';
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        window.addEventListener('scroll', () => {
+            document.querySelector('.scroll-top').classList.toggle('visible', window.scrollY > 300);
+        });
+
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('.sun-icon').style.display = 'none';
+            document.querySelector('.moon-icon').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
